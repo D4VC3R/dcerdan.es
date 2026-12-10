@@ -21,7 +21,7 @@ const Avatar = () => {
   const locale = useLocale()
   const { active, say, dismiss } = useAvatar()
   const { play } = useSound()
-  const { unlock } = useAchievements()
+  const { unlocked, unlock } = useAchievements()
   const faceRef = useRef<SVGSVGElement>(null)
   const [isCollapsed, setIsCollapsed] = useStoredFlag('avatar', 'collapsed', 'expanded')
 
@@ -33,8 +33,9 @@ const Avatar = () => {
   // En móvil el avatar se queda quieto: no hay puntero al que seguir.
   const gaze = useGaze(faceRef, GAZE_LIMITS, animated && hasFinePointer && !isCollapsed)
 
+  // La primera racha entrega el logro; las siguientes tienen su propia respuesta.
   const countClick = useClickStreak(EGG_CLICKS, EGG_WINDOW_MS, () => {
-    say('easter-egg', 'clicks')
+    say('easter-egg', unlocked.has('insistent') ? 'clicks-again' : 'clicks')
     unlock('insistent')
   })
 

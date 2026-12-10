@@ -14,8 +14,8 @@ export const dialogs: readonly Dialog[] = [
     id: 'idle-libs',
     trigger: 'idle',
     text: {
-      es: 'Esta web no usa ninguna librería de componentes. Todo lo que ves está escrito aquí, bordes dentados incluidos.',
-      en: 'This site uses no component library. Everything you see was written here, jagged borders and all.',
+      es: 'Esta web no usa librerías de componentes: cada botón y cada borde dentado están hechos para ella.',
+      en: 'This site uses no component library: every button and every jagged border was made for it.',
     },
   },
   {
@@ -55,8 +55,8 @@ export const dialogs: readonly Dialog[] = [
     id: 'idle-logistics',
     trigger: 'idle',
     text: {
-      es: 'Llevo dos años programando. Antes estuve siete en logística, que también enseña a ordenar cosas.',
-      en: 'I have been programming for two years. Before that, seven in logistics, which also teaches you to sort things out.',
+      es: 'Antes de programar pasé siete años en logística. Ordenar un almacén y ordenar código se parecen más de lo que crees.',
+      en: 'Before programming I spent seven years in logistics. Organising a warehouse and organising code have more in common than you would think.',
     },
   },
 
@@ -65,8 +65,8 @@ export const dialogs: readonly Dialog[] = [
     trigger: 'section',
     targetId: 'home',
     text: {
-      es: 'Por aquí se empieza. Lo que de verdad quiero que mires está un poco más abajo.',
-      en: 'This is the start. The thing I actually want you to look at is a bit further down.',
+      es: 'De vuelta al inicio. El menú de arriba te lleva a cada sección.',
+      en: 'Back at the start. The menu at the top takes you to every section.',
     },
   },
   {
@@ -74,8 +74,8 @@ export const dialogs: readonly Dialog[] = [
     trigger: 'section',
     targetId: 'projects',
     text: {
-      es: 'Hay uno solo, y es a propósito. Cinco fichas a medias no dicen gran cosa de nadie.',
-      en: 'There is only one, and that is deliberate. Five half-finished cards say very little about anyone.',
+      es: 'Aquí tienes los proyectos que he desarrollado. De momento hay uno, pero guarda la página: pronto habrá novedades.',
+      en: 'Here are the projects I have built. There is just one for now, but bookmark the page: more is on the way.',
     },
   },
   {
@@ -83,8 +83,8 @@ export const dialogs: readonly Dialog[] = [
     trigger: 'section',
     targetId: 'about',
     text: {
-      es: 'Aquí está lo de siempre: dónde he trabajado y qué estudié. Sin adornos.',
-      en: 'The usual here: where I have worked and what I studied. No embellishment.',
+      es: 'Aquí cuento de dónde vengo, qué estudié y cómo acabé programando.',
+      en: 'Here I tell you where I come from, what I studied and how I ended up programming.',
     },
   },
   {
@@ -92,8 +92,8 @@ export const dialogs: readonly Dialog[] = [
     trigger: 'section',
     targetId: 'stack',
     text: {
-      es: 'Los niveles están sin inflar. Si pone que estoy aprendiendo algo, es que lo estoy aprendiendo.',
-      en: 'These levels are not padded. If it says I am learning something, I am learning it.',
+      es: 'Las he ordenado según cuánto las uso de verdad, de lo que mejor domino a lo que estoy aprendiendo.',
+      en: 'I have sorted them by how much I really use them, from what I know best to what I am still learning.',
     },
   },
 
@@ -103,8 +103,8 @@ export const dialogs: readonly Dialog[] = [
     targetId: 'kudos',
     weight: 2,
     text: {
-      es: 'Este fue mi proyecto final de FP. Lo que más me costó fue el sistema de puntos: evitar que alguien vote mil veces tiene miga.',
-      en: 'This was my final vocational project. The points system was the hard part: stopping someone voting a thousand times has more to it than it looks.',
+      es: 'Empezó como mi proyecto final de FP y lo he llevado hasta producción. Puedes probarlo en kudos.dcerdan.es.',
+      en: 'It started as my final vocational project and I have taken it all the way to production. You can try it at kudos.dcerdan.es.',
     },
   },
   {
@@ -158,8 +158,8 @@ export const dialogs: readonly Dialog[] = [
     trigger: 'stack',
     targetId: 'docker',
     text: {
-      es: 'Docker lo uso para levantar entornos. De producción sé lo justo, y prefiero decirlo.',
-      en: 'I use Docker to spin up environments. I know just enough about production, and I would rather say so.',
+      es: 'Uso Docker en local y en producción: Kudos se despliega como imágenes publicadas en GHCR.',
+      en: 'I use Docker both locally and in production: Kudos is deployed as images published to GHCR.',
     },
   },
   {
@@ -185,8 +185,8 @@ export const dialogs: readonly Dialog[] = [
     id: 'contact-1',
     trigger: 'contact',
     text: {
-      es: 'El correo es lo más rápido. Y si es para decirme que no encajo, también me sirve saberlo.',
-      en: 'Email is the quickest. And if it is to tell me I am not the right fit, that helps me too.',
+      es: 'El correo es la forma más rápida de hablar conmigo.',
+      en: 'Email is the quickest way to reach me.',
     },
   },
 
@@ -195,8 +195,18 @@ export const dialogs: readonly Dialog[] = [
     trigger: 'easter-egg',
     targetId: 'clicks',
     text: {
-      es: 'Vale, ya. Si sigues haciendo clic voy a pensar que te caigo bien.',
-      en: 'All right, enough. Keep clicking and I am going to assume you like me.',
+      es: 'Que sí, toma tu logro y déjame tranquilo.',
+      en: 'Fine, take your achievement and leave me alone.',
+    },
+  },
+  {
+    // Lo mismo, cuando el logro ya estaba conseguido de antes.
+    id: 'egg-clicks-again',
+    trigger: 'easter-egg',
+    targetId: 'clicks-again',
+    text: {
+      es: 'Estás desgastando tu ratón en vano.',
+      en: 'You are wearing out your mouse for nothing.',
     },
   },
   {
