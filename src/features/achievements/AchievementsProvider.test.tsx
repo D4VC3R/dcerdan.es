@@ -109,10 +109,36 @@ describe('AchievementsProvider', () => {
     expect(counter).toHaveAttribute('aria-expanded', 'true')
     const list = screen.getByRole('list')
     expect(within(list).getAllByRole('listitem')).toHaveLength(8)
-    expect(within(list).getAllByText('Sin desbloquear')).toHaveLength(8)
+    expect(within(list).getAllByText(/^Sin desbloquear/)).toHaveLength(8)
 
     await user.keyboard('{Escape}')
     expect(counter).toHaveAttribute('aria-expanded', 'false')
     expect(counter).toHaveFocus()
+  })
+
+  it('los pendientes enseñan la pista, menos los secretos', async () => {
+    const user = userEvent.setup()
+    renderWithProviders(<Harness />)
+
+    await user.click(screen.getByRole('button', { name: 'Logros 0/8' }))
+
+    const list = screen.getByRole('list')
+    expect(within(list).getByText('Visitar todas las secciones')).toBeInTheDocument()
+    expect(within(list).queryByText('Tres clics seguidos al avatar')).toBeNull()
+    expect(within(list).queryByText('Ya sabes cuál')).toBeNull()
+    expect(within(list).getAllByText('Logro secreto')).toHaveLength(2)
+  })
+
+  it('un secreto conseguido enseña su título y su pista', async () => {
+    const user = userEvent.setup()
+    localStorage.setItem(STORAGE_KEYS.achievements, JSON.stringify(['konami']))
+    renderWithProviders(<Harness />)
+
+    await user.click(screen.getByRole('button', { name: 'Logros 1/8' }))
+
+    const list = screen.getByRole('list')
+    expect(within(list).getByText('Código secreto')).toBeInTheDocument()
+    expect(within(list).getByText('Ya sabes cuál')).toBeInTheDocument()
+    expect(within(list).getAllByText('Logro secreto')).toHaveLength(1)
   })
 })

@@ -158,6 +158,8 @@ export interface Achievement {
   readonly title: LocalizedText
   /** Qué hay que hacer para conseguirlo. */
   readonly hint: LocalizedText
+  /** Huevo de pascua: la pista no se enseña hasta conseguirlo. */
+  readonly secret?: boolean
 }
 
 export type DialogTrigger =

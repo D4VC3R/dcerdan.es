@@ -123,6 +123,7 @@ const en: Record<UiKey, string> = {
   'achievements.counter': 'Achievements {unlocked}/{total}',
   'achievements.unlocked': 'Achievement unlocked',
   'achievements.locked': 'Locked',
+  'achievements.secret': 'Secret achievement',
   'achievements.close': 'Close the notice',
 }
 
