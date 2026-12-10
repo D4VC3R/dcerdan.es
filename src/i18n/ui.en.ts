@@ -35,13 +35,13 @@ const en: Record<UiKey, string> = {
 
   'meta.home.title': 'Web developer',
   'meta.home.description':
-    'Junior web developer in Alicante, Spain. I work with PHP, React and Laravel. Looking for on-site or hybrid work around Alicante and Elche.',
+    'Junior web developer in Alicante, Spain. I work with PHP, React and Laravel. Looking for work around Alicante and Elche, on site, hybrid or remote.',
   'meta.projects.description':
     'David Cerdán’s projects, with the detail of how they are built, the technical decisions behind them and what he learned.',
   'meta.about.description':
     'Experience, education and languages of David Cerdán, web developer in Monforte del Cid, Alicante, Spain.',
   'meta.stack.description':
-    'The technologies David Cerdán works with and his real level in each: React, PHP, Laravel, MySQL, Docker and TypeScript.',
+    'The technologies David Cerdán works with and where he has used each one: React, PHP, Laravel, PostgreSQL, Docker and TypeScript.',
   'meta.contact.description':
     'How to reach David Cerdán, junior web developer in Alicante: email, GitHub and LinkedIn.',
   'meta.notFound.description': 'This address does not exist on David Cerdán’s site.',
@@ -64,13 +64,12 @@ const en: Record<UiKey, string> = {
   'home.stack': 'What I work with',
   'home.allProjects': 'See all projects',
   'home.allStack': 'See the full stack',
-  'home.stackIntro': 'What I use comfortably. The rest, at its real level, is on the stack page.',
+  'home.stackIntro': 'What I know best. The rest is on the stack page.',
   'home.talk': 'Let’s talk',
-  'home.talkBody':
-    'If what you have seen fits, drop me a line. I answer everything, even if it is to say I am not the right fit.',
+  'home.talkBody': 'If what you have seen is a good fit, drop me a line and let’s talk.',
 
   'projects.intro':
-    'One so far. I would rather have a case study worth reading than five empty cards.',
+    'Each project has its own case study: what it does, how it is built and what I learned.',
   'project.read': 'Read the case study',
   'project.demo': 'Open the demo',
   'project.code': 'See the code',
