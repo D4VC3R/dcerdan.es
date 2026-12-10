@@ -32,7 +32,7 @@ const HomeHero = ({ profile, featured, solidStack }: HomeHeroProps) => {
           </p>
           <div className="flex flex-col gap-3">
             <p className="max-w-prose text-lg text-text">{profile.pitch[locale]}</p>
-            <p className="max-w-prose text-text-muted">{profile.availability[locale]}</p>
+            <p className="max-w-prose text-text-muted">{profile.siteGuide[locale]}</p>
           </div>
           <ButtonRow>
             <ActionLink
