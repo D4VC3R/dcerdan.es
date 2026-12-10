@@ -55,11 +55,11 @@ export const projects: readonly Project[] = [
         title: { es: 'Qué resuelve', en: 'What it does' },
         body: {
           es: [
-            'En Kudos puntúas lo que conoces de cuatro catálogos: películas, series, videojuegos y destinos. Guardas lo que te falta, creas listas públicas o privadas y, si algo no está, lo propones. Quien participa suma kudos y sube en una clasificación general.',
+            'En Kudos puntúas lo que conoces de cuatro catálogos: películas, series, videojuegos y destinos. Lo que aún no conoces lo añades a tus listas, públicas o privadas, y si algo no está, lo propones. Quien participa suma kudos y sube en una clasificación general.',
             'El catálogo no se teclea a mano: se importa de TMDB, IGDB y Wikidata con colas de trabajos que respetan el límite de cada API. Puntuar es la parte fácil. El trabajo de verdad está en que los puntos signifiquen algo y en que nadie pueda inflarlos.',
           ],
           en: [
-            'In Kudos you rate what you know from four catalogues: films, series, video games and destinations. You save what you have not seen yet, build public or private lists and, if something is missing, you propose it. People who take part earn kudos and climb an overall leaderboard.',
+            'In Kudos you rate what you know from four catalogues: films, series, video games and destinations. What you have not seen yet goes into your lists, public or private, and if something is missing, you propose it. People who take part earn kudos and climb an overall leaderboard.',
             'Nobody types the catalogue in by hand: it is imported from TMDB, IGDB and Wikidata through job queues that respect each API’s rate limit. Rating is the easy part. The real work is making the points mean something, and making sure nobody can inflate them.',
           ],
         },
@@ -71,12 +71,12 @@ export const projects: readonly Project[] = [
         body: {
           es: [
             'El backend es Laravel 12 sobre PHP 8.5, con PostgreSQL y Redis, levantado con Docker, y la autenticación va por token con Sanctum.',
-            'Sobre el MVC de toda la vida añadí dos capas. Las Actions son casos de uso completos que se ejecutan dentro de una transacción: registrar un voto, aceptar una propuesta, cerrar el día de un usuario. Los Services guardan la lógica que comparten varias Actions. La validación vive en Form Requests, la forma de la respuesta en Resources y los permisos en Policies. Lo que tarda, como el correo o importar un ítem del catálogo, se va a una cola de Jobs.',
+            'Sobre el MVC de toda la vida añadí dos capas. Las Actions son casos de uso completos que se ejecutan dentro de una transacción: registrar un voto, aceptar una propuesta, moderar un comentario. Los Services guardan la lógica que comparten varias Actions. La validación vive en Form Requests, la forma de la respuesta en Resources y los permisos en Policies. Lo que tarda, como el correo o importar un ítem del catálogo, se va a una cola de Jobs.',
             'El frontend es React con Vite y Tailwind. Axios está centralizado en un módulo con los interceptores del token, Zustand lleva el estado de sesión, React Query se ocupa de todo lo que viene del servidor y los formularios van con React Hook Form y Zod.',
           ],
           en: [
             'The back end is Laravel 12 on PHP 8.5, with PostgreSQL and Redis, running in Docker, with token authentication through Sanctum.',
-            'On top of plain MVC I added two layers. Actions are complete use cases that run inside a transaction: recording a vote, approving a submission, closing out a user’s day. Services hold the logic several Actions share. Validation lives in Form Requests, response shape in Resources, permissions in Policies. Anything slow, such as email or importing a catalogue item, goes to a queue of Jobs.',
+            'On top of plain MVC I added two layers. Actions are complete use cases that run inside a transaction: recording a vote, approving a submission, moderating a comment. Services hold the logic several Actions share. Validation lives in Form Requests, response shape in Resources, permissions in Policies. Anything slow, such as email or importing a catalogue item, goes to a queue of Jobs.',
             'The front end is React with Vite and Tailwind. Axios sits in one module with the token interceptors, Zustand holds the session state, React Query handles everything that comes from the server, and forms use React Hook Form with Zod.',
           ],
         },
@@ -125,19 +125,19 @@ export const projects: readonly Project[] = [
               en: 'Points that cannot be collected twice',
             },
             body: {
-              es: 'Cada acción que suma lleva una clave única con el tipo de acción, el usuario y el objetivo. Antes de pagar se comprueba si esa clave ya existe, así que votar y desvotar el mismo ítem en bucle no genera nada, y un reintento del cliente tampoco cuenta doble.',
-              en: 'Every action that awards points carries a unique key made of the action type, the user and the target. The key is checked before paying out, so voting and un-voting the same item in a loop earns nothing, and a retry from the client does not count twice either.',
+              es: 'Cada acción que da kudos lleva una clave con el tipo de acción, el usuario y el objetivo, y la base de datos la protege con un índice único. Si la clave ya existe no se paga, así que votar y desvotar el mismo ítem en bucle no genera nada, y ni un reintento del cliente ni dos peticiones a la vez cuentan doble.',
+              en: 'Every action that awards kudos carries a key made of the action type, the user and the target, and a unique index in the database protects it. If the key already exists nothing is paid, so voting and un-voting the same item in a loop earns nothing, and neither a client retry nor two simultaneous requests count twice.',
             },
           },
           {
-            id: 'rendimiento',
+            id: 'tope-diario',
             title: {
-              es: 'Rendimiento decreciente por voto',
-              en: 'Diminishing returns per vote',
+              es: 'Kudos por voto, con tope diario',
+              en: 'Kudos per vote, with a daily cap',
             },
             body: {
-              es: 'Los primeros votos del día valen los puntos enteros y a partir de ahí cada uno vale menos, con un tope diario. El contador está en Redis y caduca a medianoche, de modo que la base de datos ni se entera.',
-              en: 'The first votes of the day are worth full points and each one after that is worth less, up to a daily cap. The counter lives in Redis and expires at midnight, so the database never sees it.',
+              es: 'Solo el primer voto a cada ítem da kudos, y como mucho veinte al día. El contador está en Redis y caduca a medianoche, así que la base de datos no tiene que llevar la cuenta.',
+              en: 'Only the first vote on each item earns kudos, and twenty a day at most. The counter lives in Redis and expires at midnight, so the database does not have to keep count.',
             },
           },
           {
@@ -158,8 +158,8 @@ export const projects: readonly Project[] = [
               en: 'Moderation before publishing',
             },
             body: {
-              es: 'Las propuestas de ítems nuevos pasan por una cola de revisión, y desde el panel se aceptan, se rechazan o se banea a quien insiste.',
-              en: 'Submissions for new items go through a review queue, and the admin panel is where they get approved, rejected, or the persistent offender gets banned.',
+              es: 'Las propuestas de ítems nuevos pasan por una cola de revisión, y los comentarios, las listas y los perfiles se pueden denunciar. Desde el panel se revisa todo, se oculta o se borra lo que no cumple y se banea a quien insiste.',
+              en: 'Submissions for new items go through a review queue, and comments, lists and profiles can be reported. The admin panel is where all of it gets reviewed, whatever breaks the rules is hidden or deleted, and persistent offenders get banned.',
             },
           },
         ],
@@ -186,12 +186,12 @@ export const projects: readonly Project[] = [
         body: {
           es: [
             'Empecé metiendo lógica en los controladores y saqué las Actions más tarde. La refactorización me costó bastante más de lo que habría costado empezar así.',
-            'En el frontend tengo componentes que hacen tres cosas porque los fui ampliando sobre la marcha. Hoy los partiría en cuanto el segundo efecto no tiene nada que ver con el primero.',
+            'En el frontend acabé con componentes que hacían tres cosas porque los fui ampliando sobre la marcha. En la 2.0 estoy sacando esa lógica a hooks; hoy los partiría desde el principio, en cuanto el segundo efecto no tiene nada que ver con el primero.',
             'Y documentaría el contrato de la API desde el primer endpoint. Escribirlo al final es hacer arqueología de tu propio código.',
           ],
           en: [
             'I started with logic in the controllers and pulled the Actions out later. That refactor cost me considerably more than building it that way from the start would have.',
-            'On the front end I have components doing three jobs because I kept extending them as I went. Now I would split one as soon as its second effect has nothing to do with the first.',
+            'On the front end I ended up with components doing three jobs because I kept extending them as I went. In version 2.0 I am moving that logic into hooks; today I would split them from the start, as soon as the second effect has nothing to do with the first.',
             'And I would write the API contract from the first endpoint. Writing it at the end is archaeology on your own code.',
           ],
         },
