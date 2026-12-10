@@ -19,8 +19,8 @@ export const profile: Profile = {
   },
 
   siteGuide: {
-    es: 'Puedes empezar por los proyectos, ver con qué tecnologías trabajo y mi nivel real en cada una, o escribirme directamente.',
-    en: 'You can start with the projects, see which technologies I use and my real level in each, or just get in touch.',
+    es: 'Puedes empezar por los proyectos, ver con qué tecnologías trabajo o escribirme directamente.',
+    en: 'You can start with the projects, see which technologies I use, or just get in touch.',
   },
 
   intro: {

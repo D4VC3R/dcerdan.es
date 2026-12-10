@@ -28,6 +28,7 @@ export const achievements: readonly Achievement[] = [
   },
   {
     id: 'insistent',
+    secret: true,
     title: { es: 'Insistente', en: 'Persistent' },
     hint: {
       es: 'Tres clics seguidos al avatar',
@@ -36,6 +37,7 @@ export const achievements: readonly Achievement[] = [
   },
   {
     id: 'konami',
+    secret: true,
     title: { es: 'Código secreto', en: 'Secret code' },
     hint: { es: 'Ya sabes cuál', en: 'You know the one' },
   },

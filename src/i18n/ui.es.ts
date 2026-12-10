@@ -122,6 +122,7 @@ const es = {
   'achievements.counter': 'Logros {unlocked}/{total}',
   'achievements.unlocked': 'Logro desbloqueado',
   'achievements.locked': 'Sin desbloquear',
+  'achievements.secret': 'Logro secreto',
   'achievements.close': 'Cerrar el aviso',
 } as const
 

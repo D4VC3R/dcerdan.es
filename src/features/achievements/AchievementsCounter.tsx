@@ -7,7 +7,10 @@ import { useDisclosure } from '@/hooks/useDisclosure'
 import { useLocale } from '@/i18n/context'
 import { useT } from '@/i18n/useT'
 
-/** Contador de logros del pie. Abre hacia arriba la lista de todos, con los pendientes ocultos. */
+/**
+ * Contador de logros del pie. Abre hacia arriba la lista de todos. De los pendientes se ve la
+ * pista pero no el título, salvo los secretos, que no enseñan nada hasta conseguirlos.
+ */
 const AchievementsCounter = () => {
   const locale = useLocale()
   const t = useT()
@@ -65,7 +68,11 @@ const AchievementsCounter = () => {
                       <strong aria-hidden="true" className="text-sm font-semibold text-text-muted">
                         ???
                       </strong>
-                      <span className="text-xs text-text-muted">{t('achievements.locked')}</span>
+                      <span className="text-xs text-text-muted">
+                        {/* El «???» no se lee: sin esto, la pista sonaría como un logro conseguido. */}
+                        <span className="sr-only">{t('achievements.locked')}: </span>
+                        {achievement.secret ? t('achievements.secret') : achievement.hint[locale]}
+                      </span>
                     </>
                   )}
                 </li>
