@@ -133,8 +133,10 @@ export interface Profile {
   readonly name: string
   readonly location: LocalizedText
   readonly headline: LocalizedText
-  /** Una o dos frases para la portada. */
+  /** Una o dos frases para la portada: qué hace y qué hay en la web. */
   readonly pitch: LocalizedText
+  /** Debajo del pitch: por dónde empezar a mirar la web. */
+  readonly siteGuide: LocalizedText
   readonly intro: LocalizedList
   /** Dónde y cómo busca trabajo, una línea por dato. */
   readonly lookingFor: LocalizedList
