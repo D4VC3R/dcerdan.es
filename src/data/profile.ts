@@ -60,4 +60,6 @@ export const profile: Profile = {
       external: true,
     },
   ],
+
+  siteRepoUrl: 'https://github.com/D4VC3R/dcerdan.es',
 }

@@ -146,7 +146,7 @@ export interface Profile {
   readonly email?: string
   /** Sin PDF, no hay botón de descarga. */
   readonly cv?: Readonly<Record<Locale, string>>
-  /** Repositorio de esta web. Sin valor mientras sea privado: el pie no lo enlaza. */
+  /** Repositorio público de esta web. Sin valor, el pie no lo enlaza. */
   readonly siteRepoUrl?: string
 }
 
