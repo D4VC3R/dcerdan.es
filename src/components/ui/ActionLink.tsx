@@ -14,6 +14,7 @@ interface ActionLinkProps {
   readonly tone?: Tone
   readonly icon?: IconName
   readonly external?: boolean
+  readonly download?: boolean
   readonly onClick?: () => void
 }
 
@@ -41,12 +42,14 @@ const ActionLink = ({
   tone = 'default',
   icon,
   external = false,
+  download = false,
   onClick,
 }: ActionLinkProps) => {
   return (
     <BaseLink
       to={to}
       external={external}
+      download={download}
       onClick={onClick}
       className={`${BASE} ${LOOKS[variant][tone]}`}
     >

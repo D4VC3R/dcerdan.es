@@ -15,7 +15,7 @@ const CvLink = ({ cv }: CvLinkProps) => {
 
   return (
     <div>
-      <ActionLink to={cv[locale]} icon="download" external>
+      <ActionLink to={cv[locale]} icon="download" download>
         {t('about.cv')}
       </ActionLink>
     </div>
