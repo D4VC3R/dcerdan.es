@@ -9,7 +9,7 @@ export const experience: readonly ExperienceItem[] = [
     to: '2026-09',
     summary: {
       es: 'Transporte internacional de mercancías. Entré como alumno en prácticas de FP y me quedé contratado.',
-      en: 'International freight forwarding. I arrived as a vocational-training intern and stayed on a contract.',
+      en: 'International freight forwarding. I joined as a vocational-training intern and was then hired.',
     },
     highlights: {
       es: [

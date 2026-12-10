@@ -31,7 +31,7 @@ export const career: readonly Milestone[] = [
     title: { es: 'DAW', en: 'Web development' },
     detail: {
       es: 'FP de Desarrollo de Aplicaciones Web. Nota media de 8,8.',
-      en: 'Vocational diploma in web application development. Grade average 8.8.',
+      en: 'Vocational diploma in web application development. Average grade 8.8 out of 10.',
     },
   },
   {
@@ -52,8 +52,8 @@ export const career: readonly Milestone[] = [
     when: { es: '2026', en: '2026' },
     title: { es: 'GB Grupajes', en: 'GB Grupajes' },
     detail: {
-      es: 'Entré en prácticas y me quedé contratado.',
-      en: 'Started as an intern and stayed on a contract.',
+      es: 'Mi primer empleo como desarrollador, después de las prácticas.',
+      en: 'My first job as a developer, after the internship.',
     },
   },
   {

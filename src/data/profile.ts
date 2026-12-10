@@ -25,20 +25,20 @@ export const profile: Profile = {
 
   intro: {
     es: [
-      'Empecé a programar de forma profesional en una empresa de logística, primero como alumno en prácticas de FP y después ya contratado. Allí conecté nuestro sistema con las APIs de las agencias de transporte, generé la documentación legal que acompaña a cada envío y monté la aplicación que usan los conductores.',
-      'Antes de programar estuve siete años en logística y me formé en audiovisuales. Cambié de oficio hace dos años y de momento no me arrepiento.',
+      'Programo desde 2024, cuando empecé el ciclo de Desarrollo de Aplicaciones Web. Desde entonces he hecho prácticas en dos empresas, en la segunda me quedé contratado, y he llevado mi proyecto final de FP hasta producción.',
+      'Antes me formé en audiovisuales y pasé siete años en logística. Cambiar de oficio es la mejor decisión que podría haber tomado.',
       'Trabajo sobre todo con PHP y React. Esta web está hecha con TypeScript y Tailwind, sin librerías de componentes, y con ayuda de agentes de IA.',
     ],
     en: [
-      'I started programming professionally at a logistics company, first as a vocational-training intern and then on the staff. There I connected our system to the freight agencies’ APIs, generated the legal paperwork that travels with every shipment, and built the app the drivers use.',
-      'Before programming I spent seven years in logistics and trained in audiovisual production. I switched trades two years ago and so far I have no regrets.',
+      'I have been programming since 2024, when I started my vocational diploma in web application development. Since then I have done internships at two companies, the second of which hired me, and I have taken my final project all the way to production.',
+      'Before that I trained in audiovisual production and spent seven years in logistics. Switching trades is the best decision I could have made.',
       'I mostly work with PHP and React. This site is built with TypeScript and Tailwind, no component libraries, with help from AI agents.',
     ],
   },
 
   availability: {
-    es: 'Busco trabajo en Alicante, Elche y alrededores. Presencial o híbrido, y el remoto también me vale.',
-    en: 'Looking for work around Alicante and Elche, on site or hybrid. Remote works for me too.',
+    es: 'Busco trabajo en Alicante, Elche y alrededores, en presencial, híbrido o remoto.',
+    en: 'Looking for work around Alicante and Elche, on site, hybrid or remote.',
   },
 
   lookingFor: {
