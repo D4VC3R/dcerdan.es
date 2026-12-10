@@ -61,5 +61,7 @@ export const profile: Profile = {
     },
   ],
 
+  email: 'contacto@dcerdan.es',
+
   siteRepoUrl: 'https://github.com/D4VC3R/dcerdan.es',
 }
