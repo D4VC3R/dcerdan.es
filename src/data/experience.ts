@@ -25,7 +25,7 @@ export const experience: readonly ExperienceItem[] = [
         'Day-to-day systems support.',
       ],
     },
-    stack: ['PHP', 'React', 'MySQL'],
+    stack: ['PHP', 'React', 'MySQL', 'Firebird'],
     illustration: 'truck',
   },
   {

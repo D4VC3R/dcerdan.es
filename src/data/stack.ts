@@ -24,23 +24,13 @@ export const stack: readonly StackItem[] = [
     },
   },
   {
-    id: 'html',
-    name: 'HTML',
+    id: 'html-css',
+    name: 'HTML / CSS',
     monogram: '</>',
     level: 'solid',
     note: {
-      es: 'Marcado semántico. Me importa que un lector de pantalla entienda la página.',
-      en: 'Semantic markup. I care that a screen reader can make sense of the page.',
-    },
-  },
-  {
-    id: 'css',
-    name: 'CSS',
-    monogram: '{}',
-    level: 'solid',
-    note: {
-      es: 'Flexbox y grid sin librerías. Esta web es un ejemplo de hasta dónde llego.',
-      en: 'Flexbox and grid without libraries. This site shows how far that goes.',
+      es: 'Marcado semántico, flexbox, grid y diseño adaptable, en CSS directo o con Tailwind. Me importa que un lector de pantalla entienda la página, y el estilo pixel art de esta web es CSS propio.',
+      en: 'Semantic markup, flexbox, grid and responsive layouts, in plain CSS or with Tailwind. I care that a screen reader can make sense of the page, and the pixel-art look of this site is custom CSS.',
     },
   },
   {
@@ -54,26 +44,27 @@ export const stack: readonly StackItem[] = [
     },
   },
   {
-    id: 'mysql',
-    name: 'SQL / MySQL',
-    monogram: 'SQL',
-    level: 'solid',
-    note: {
-      es: 'Consultas, relaciones e índices. Donde más he aprendido es arreglando consultas lentas.',
-      en: 'Queries, relations and indexes. I learned most of it fixing slow queries.',
-    },
-  },
-
-  {
     id: 'laravel',
     name: 'Laravel',
     monogram: 'LV',
-    level: 'using',
+    level: 'solid',
     note: {
-      es: 'Todo el backend de Kudos y parte de lo que toco en el trabajo.',
-      en: 'The whole Kudos back end, and part of what I touch at work.',
+      es: 'Todo el backend de Kudos y parte de lo que hacía en el trabajo.',
+      en: 'The whole Kudos back end, and part of what I did at work.',
     },
   },
+  {
+    id: 'sql',
+    // Los motores van en la nota: con todos en el nombre no cabe en su casilla.
+    name: 'SQL',
+    monogram: 'SQL',
+    level: 'solid',
+    note: {
+      es: 'PostgreSQL en Kudos, y MySQL y Firebird en el trabajo. Consultas, relaciones e índices; donde más he aprendido es arreglando consultas lentas.',
+      en: 'PostgreSQL in Kudos, and MySQL and Firebird at work. Queries, relations and indexes; I learned most of it fixing slow queries.',
+    },
+  },
+
   {
     id: 'tailwind',
     name: 'Tailwind',
@@ -90,8 +81,8 @@ export const stack: readonly StackItem[] = [
     monogram: 'DKR',
     level: 'using',
     note: {
-      es: 'Levanto los entornos de desarrollo con Compose. De producción sé bastante menos.',
-      en: 'I set up development environments with Compose. I know a lot less about production.',
+      es: 'Entornos de desarrollo con Compose e imágenes de producción: el backend de Kudos se publica en GHCR y se despliega en el VPS con ellas.',
+      en: 'Development environments with Compose, and production images: the Kudos back end is published to GHCR and deployed on the VPS from them.',
     },
   },
   {
@@ -162,8 +153,28 @@ export const stack: readonly StackItem[] = [
     monogram: '$_',
     level: 'tools',
     note: {
-      es: 'Administro el VPS donde está esta web: Nginx, certificados y cortafuegos.',
-      en: 'I run the VPS this site lives on: Nginx, certificates and firewall.',
+      es: 'Administro el VPS donde viven esta web y la API de Kudos: Nginx, certificados y cortafuegos.',
+      en: 'I run the VPS that hosts this site and the Kudos API: Nginx, certificates and firewall.',
+    },
+  },
+  {
+    id: 'github-actions',
+    name: 'GitHub Actions',
+    monogram: 'CI',
+    level: 'tools',
+    note: {
+      es: 'CI en cada pull request y despliegue de Kudos con aprobación manual.',
+      en: 'CI on every pull request, and Kudos deployments with manual approval.',
+    },
+  },
+  {
+    id: 'claude-code',
+    name: 'Claude Code',
+    monogram: 'AI',
+    level: 'tools',
+    note: {
+      es: 'Kudos 2.0 y esta web están hechas con agentes de IA. Yo diseño el flujo de trabajo y las reglas, reviso lo que hacen y decido qué entra.',
+      en: 'Kudos 2.0 and this site were built with AI agents. I design the workflow and the rules, review what they do and decide what goes in.',
     },
   },
 ]

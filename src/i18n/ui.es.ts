@@ -98,8 +98,7 @@ const es = {
 
   'career.latest': 'Último paso',
 
-  'stack.intro':
-    'Los niveles son los que son. Prefiero que en una entrevista técnica no haya sorpresas.',
+  'stack.intro': 'Cada tecnología lleva una nota sobre dónde y cómo la he usado.',
   'stack.solid': 'Sólido',
   'stack.using': 'En uso',
   'stack.learning': 'Aprendiendo',
