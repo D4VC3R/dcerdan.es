@@ -99,8 +99,7 @@ const en: Record<UiKey, string> = {
 
   'career.latest': 'Latest step',
 
-  'stack.intro':
-    'These levels are the real ones. I would rather a technical interview held no surprises.',
+  'stack.intro': 'Each technology comes with a note on where and how I have used it.',
   'stack.solid': 'Solid',
   'stack.using': 'In use',
   'stack.learning': 'Learning',
