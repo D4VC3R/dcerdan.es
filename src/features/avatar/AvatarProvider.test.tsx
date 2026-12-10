@@ -1,8 +1,9 @@
 import { screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
+import userEvent, { type UserEvent } from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
 import Avatar from '@/features/avatar/Avatar'
 import { useAvatar } from '@/features/avatar/context'
+import { STORAGE_KEYS } from '@/lib/storage'
 import { renderWithProviders } from '@/test/render'
 
 /** Componente de prueba: pide un diálogo como lo haría una tarjeta al pasar
@@ -35,6 +36,13 @@ const announced = (): string => document.querySelector('[aria-live="polite"]')?.
 
 /** El bocadillo, que es decorativo y no tiene rol ni nombre accesible. */
 const bubble = (): Element | null => document.querySelector('[aria-hidden="true"].cursor-pointer')
+
+/** La cara también es decorativa y va después del bocadillo, así que es la última. */
+const clickFace = async (user: UserEvent, times: number): Promise<void> => {
+  const face = [...document.querySelectorAll('[aria-hidden="true"].cursor-pointer')].at(-1)
+  if (!face) throw new Error('no se encuentra la cara del avatar')
+  for (let i = 0; i < times; i++) await user.click(face)
+}
 
 beforeEach(() => {
   localStorage.clear()
@@ -79,5 +87,25 @@ describe('diálogos del avatar', () => {
     expect(bubble()).toBeNull()
     // El anuncio sigue en pie: plegarlo esconde el dibujo, no lo que dice.
     expect(announced()).toMatch(/Soy David/)
+  })
+
+  it('tres clics seguidos entregan el logro de insistente', async () => {
+    const user = userEvent.setup()
+    renderAvatar()
+
+    await clickFace(user, 3)
+
+    expect(announced()).toMatch(/toma tu logro/)
+    expect(localStorage.getItem(STORAGE_KEYS.achievements)).toContain('insistent')
+  })
+
+  it('si el logro ya estaba conseguido, los tres clics tienen otra respuesta', async () => {
+    const user = userEvent.setup()
+    localStorage.setItem(STORAGE_KEYS.achievements, JSON.stringify(['insistent']))
+    renderAvatar()
+
+    await clickFace(user, 3)
+
+    expect(announced()).toMatch(/en vano/)
   })
 })
