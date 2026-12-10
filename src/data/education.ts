@@ -10,7 +10,7 @@ export const education: readonly EducationItem[] = [
     school: 'IES Poeta Paco Mollà',
     from: 2024,
     to: 2026,
-    note: { es: 'Nota media de 8,8.', en: 'Grade average 8.8 out of 10.' },
+    note: { es: 'Nota media de 8,8.', en: 'Average grade 8.8 out of 10.' },
   },
   {
     id: 'audiovisuales',
@@ -25,12 +25,16 @@ export const education: readonly EducationItem[] = [
   {
     id: 'fempa',
     title: {
-      es: 'Cursos de Agentes del Cambio y Big Data',
-      en: 'Courses in Change Agents and Big Data',
+      es: 'Curso de Agente Digitalizador',
+      en: 'Digital Transformation Agent course',
     },
     school: 'FEMPA',
     from: 2023,
     to: 2023,
+    note: {
+      es: 'ERP, análisis de datos con Power BI, IA generativa y herramientas de negocio como los KPI o el buyer persona.',
+      en: 'ERP systems, data analysis with Power BI, generative AI and business tools such as KPIs and buyer personas.',
+    },
   },
 ]
 
