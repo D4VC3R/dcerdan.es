@@ -133,8 +133,10 @@ export interface Profile {
   readonly name: string
   readonly location: LocalizedText
   readonly headline: LocalizedText
-  /** Una o dos frases para la portada. */
+  /** Una o dos frases para la portada: qué hace y qué hay en la web. */
   readonly pitch: LocalizedText
+  /** Debajo del pitch: por dónde empezar a mirar la web. */
+  readonly siteGuide: LocalizedText
   readonly intro: LocalizedList
   /** Dónde y cómo busca trabajo, una línea por dato. */
   readonly lookingFor: LocalizedList
@@ -144,7 +146,7 @@ export interface Profile {
   readonly email?: string
   /** Sin PDF, no hay botón de descarga. */
   readonly cv?: Readonly<Record<Locale, string>>
-  /** Repositorio de esta web. Sin valor mientras sea privado: el pie no lo enlaza. */
+  /** Repositorio público de esta web. Sin valor, el pie no lo enlaza. */
   readonly siteRepoUrl?: string
 }
 
