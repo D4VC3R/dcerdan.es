@@ -55,7 +55,7 @@ export const stack: readonly StackItem[] = [
   },
   {
     id: 'mysql',
-    name: 'SQL y MySQL',
+    name: 'SQL / MySQL',
     monogram: 'SQL',
     level: 'solid',
     note: {
@@ -158,7 +158,7 @@ export const stack: readonly StackItem[] = [
   },
   {
     id: 'linux',
-    name: 'Linux y Nginx',
+    name: 'Linux / Nginx',
     monogram: '$_',
     level: 'tools',
     note: {
