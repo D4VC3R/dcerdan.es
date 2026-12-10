@@ -7,18 +7,35 @@ interface BaseLinkProps {
   readonly to: string
   /** Abre en una pestaña nueva y lo avisa a los lectores de pantalla. */
   readonly external?: boolean
+  /** Descarga el archivo en lugar de abrirlo. Tiene prioridad sobre external. */
+  readonly download?: boolean
   readonly className: string
   readonly onClick?: () => void
   readonly children: ReactNode
 }
 
 /** Enlace interno o externo, con el sonido al pasar por encima. Lo visten ActionLink y TextLink. */
-const BaseLink = ({ to, external = false, className, onClick, children }: BaseLinkProps) => {
+const BaseLink = ({
+  to,
+  external = false,
+  download = false,
+  className,
+  onClick,
+  children,
+}: BaseLinkProps) => {
   const t = useT()
   const { play } = useSound()
 
   const onMouseEnter = (): void => {
     play('hover')
+  }
+
+  if (download) {
+    return (
+      <a href={to} download onClick={onClick} onMouseEnter={onMouseEnter} className={className}>
+        {children}
+      </a>
+    )
   }
 
   if (external) {

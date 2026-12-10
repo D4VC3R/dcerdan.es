@@ -63,5 +63,12 @@ export const profile: Profile = {
 
   email: 'contacto@dcerdan.es',
 
+  // Los PDF no están en git (public/cv/ va en .gitignore). Hay que copiarlos en public/cv/ antes
+  // de compilar: si no, el despliegue, que sincroniza borrando, los quitaría del servidor.
+  cv: {
+    es: '/cv/david-cerdan-cv-es.pdf',
+    en: '/cv/david-cerdan-cv-en.pdf',
+  },
+
   siteRepoUrl: 'https://github.com/D4VC3R/dcerdan.es',
 }
