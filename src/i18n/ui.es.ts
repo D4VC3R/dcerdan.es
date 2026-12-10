@@ -34,13 +34,13 @@ const es = {
 
   'meta.home.title': 'Desarrollador web',
   'meta.home.description':
-    'Desarrollador web junior en Alicante. Trabajo con PHP, React y Laravel. Busco empleo presencial o híbrido en Alicante, Elche y alrededores.',
+    'Desarrollador web junior en Alicante. Trabajo con PHP, React y Laravel. Busco empleo en Alicante, Elche y alrededores, presencial, híbrido o remoto.',
   'meta.projects.description':
     'Proyectos de David Cerdán, con el detalle de cómo están construidos, qué decisiones técnicas tienen detrás y qué aprendió con ellos.',
   'meta.about.description':
     'Experiencia, formación e idiomas de David Cerdán, desarrollador web en Monforte del Cid, Alicante.',
   'meta.stack.description':
-    'Tecnologías con las que trabaja David Cerdán y el nivel real de cada una: React, PHP, Laravel, MySQL, Docker y TypeScript.',
+    'Tecnologías con las que trabaja David Cerdán y dónde ha usado cada una: React, PHP, Laravel, PostgreSQL, Docker y TypeScript.',
   'meta.contact.description':
     'Cómo contactar con David Cerdán, desarrollador web junior en Alicante: correo, GitHub y LinkedIn.',
   'meta.notFound.description': 'Esta dirección no existe en la web de David Cerdán.',
@@ -63,13 +63,12 @@ const es = {
   'home.stack': 'Con lo que trabajo',
   'home.allProjects': 'Ver todos los proyectos',
   'home.allStack': 'Ver el stack completo',
-  'home.stackIntro': 'Lo que uso con soltura. El resto, con su nivel real, en la página de stack.',
+  'home.stackIntro': 'Lo que mejor domino. El resto está en la página de stack.',
   'home.talk': 'Hablemos',
-  'home.talkBody':
-    'Si encaja lo que has visto, escríbeme. Respondo a todo, aunque sea para decir que no encajo.',
+  'home.talkBody': 'Si lo que has visto te encaja, escríbeme y hablamos.',
 
   'projects.intro':
-    'De momento hay uno. Prefiero una ficha que se pueda leer entera a cinco vacías.',
+    'Cada proyecto tiene su caso de estudio: qué resuelve, cómo está hecho y qué aprendí.',
   'project.read': 'Leer el caso de estudio',
   'project.demo': 'Abrir la demo',
   'project.code': 'Ver el código',
