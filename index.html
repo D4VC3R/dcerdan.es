@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Desarrollador web — David Cerdán</title>
+    <!-- Respaldo sin JavaScript: main.tsx la retira al arrancar. -->
+    <meta
+      name="description"
+      data-static
+      content="Desarrollador web junior en Alicante. Trabajo con PHP, React y Laravel. Busco empleo presencial o híbrido en Alicante, Elche y alrededores."
+    />
+
+    <!-- Open Graph y Twitter van fijos: sus rastreadores no ejecutan JavaScript. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="David Cerdán" />
+    <meta property="og:title" content="David Cerdán — Desarrollador web" />
+    <meta
+      property="og:description"
+      content="Desarrollador web junior en Alicante. PHP, React y Laravel."
+    />
+    <meta property="og:url" content="https://dcerdan.es/es" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta property="og:image" content="https://dcerdan.es/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Retrato en pixel art de David Cerdán" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="David Cerdán — Desarrollador web" />
+    <meta
+      name="twitter:description"
+      content="Desarrollador web junior en Alicante. PHP, React y Laravel."
+    />
+    <meta name="twitter:image" content="https://dcerdan.es/og.png" />
+
+    <meta name="theme-color" content="#14161b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ccd0d8" media="(prefers-color-scheme: light)" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <link
+      rel="preload"
+      href="/fonts/press-start-2p-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <!-- Fija el tema antes de pintar. La clave 'dc-theme' está también en src/lib/storage.ts,
+         y el hash CSP de este script en docs/content-security-policy.md. -->
+    <script>
+      ;(function () {
+        var root = document.documentElement
+        try {
+          var stored = localStorage.getItem('dc-theme')
+          if (stored === 'light' || stored === 'dark') {
+            root.dataset.theme = stored
+            return
+          }
+          root.dataset.theme = window.matchMedia('(prefers-color-scheme: light)').matches
+            ? 'light'
+            : 'dark'
+        } catch (error) {
+          root.dataset.theme = 'dark'
+        }
+      })()
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "David Cerdán",
+        "jobTitle": "Desarrollador web",
+        "url": "https://dcerdan.es",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Monforte del Cid",
+          "addressRegion": "Alicante",
+          "addressCountry": "ES"
+        },
+        "sameAs": ["https://github.com/D4VC3R", "https://linkedin.com/in/davidcerval"],
+        "knowsAbout": [
+          "React",
+          "JavaScript",
+          "TypeScript",
+          "PHP",
+          "Laravel",
+          "MySQL",
+          "PostgreSQL",
+          "Docker",
+          "Tailwind CSS"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

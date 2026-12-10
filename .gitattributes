@@ -1,0 +1,10 @@
+# El repositorio guarda siempre finales de línea LF. Sin esto, Git en Windows
+# convierte a CRLF y los scripts de shell dejan de funcionar al subirlos al VPS.
+* text=auto eol=lf
+
+# Binarios: que Git no intente convertir nada.
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary
+*.pdf binary

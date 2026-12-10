@@ -1,0 +1,157 @@
+/* Franjas a todo el ancho. Cada tono fija --band-color, que usa también su borde tramado. */
+
+@utility band-bg {
+  --band-color: var(--color-bg);
+  background-color: var(--band-color);
+}
+
+@utility band-surface {
+  --band-color: var(--color-surface);
+  background-color: var(--band-color);
+}
+
+@utility band-warning {
+  --band-color: var(--color-warning);
+  background-color: var(--band-color);
+  color: var(--color-on-warning);
+}
+
+@utility band-night {
+  --band-color: var(--color-night);
+  background-color: var(--band-color);
+}
+
+/* Borde de 24px sobre la franja anterior: filas al 25, 50 y 75% del color de esta. */
+@utility dither-edge {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 100%;
+    height: 24px;
+    pointer-events: none;
+    background-image:
+      conic-gradient(at 4px 4px, transparent 75%, var(--band-color) 0),
+      conic-gradient(
+        var(--band-color) 0 25%,
+        transparent 0 50%,
+        var(--band-color) 0 75%,
+        transparent 0
+      ),
+      conic-gradient(at 4px 4px, var(--band-color) 75%, transparent 0);
+    background-size: 8px 8px;
+    background-repeat: repeat-x;
+    background-position:
+      0 0,
+      0 8px,
+      0 16px;
+  }
+}
+
+/* Un punto de 4x4 cada 24px. */
+@utility dot-grid {
+  background-image: conic-gradient(at 4px 4px, transparent 75%, var(--color-dot) 0);
+  background-size: 24px 24px;
+}
+
+@utility scanlines {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      rgb(0 0 0 / 0.2) 0 2px,
+      transparent 2px 4px
+    );
+  }
+}
+
+/* Damero de 8px para los huecos que esperan una imagen. */
+@utility checker {
+  background-image: conic-gradient(
+    var(--color-bevel-dark) 0 25%,
+    transparent 0 50%,
+    var(--color-bevel-dark) 0 75%,
+    transparent 0
+  );
+  background-size: 16px 16px;
+}
+
+/* Etiqueta de cartucho y rayas de agarre de la tarjeta de proyecto. */
+@utility cartridge-stripes {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--color-accent) 0 4px,
+    transparent 4px 8px
+  );
+}
+
+@utility grip-ridges {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-bevel-dark) 0 8px,
+    transparent 8px 16px
+  );
+}
+
+/* Mapa de trayectoria: la separación entre hitos la usa también el tramo del camino. */
+@utility career-map {
+  --career-gap: 2rem;
+  gap: var(--career-gap);
+
+  @variant lg {
+    --career-gap: 1rem;
+  }
+}
+
+/* Tramo del camino, del centro de un marcador de 32px al del siguiente: vertical en
+   móvil y horizontal desde lg. Va en la pieza que envuelve al marcador. */
+@utility career-track {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 1rem;
+    left: calc(50% - 4px);
+    width: 8px;
+    height: calc(100% + var(--career-gap));
+    background: var(--color-border-muted);
+  }
+
+  @variant lg {
+    &::after {
+      top: calc(50% - 4px);
+      left: 50%;
+      width: calc(100% + var(--career-gap));
+      height: 8px;
+    }
+  }
+}
+
+/* El tramo que aún no se ha recorrido, a rayas amarillas de 8px. */
+@utility career-track-pending {
+  &::after {
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--color-warning) 0 8px,
+      transparent 8px 16px
+    );
+  }
+
+  @variant lg {
+    &::after {
+      background: repeating-linear-gradient(
+        to right,
+        var(--color-warning) 0 8px,
+        transparent 8px 16px
+      );
+    }
+  }
+}

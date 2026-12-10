@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generado a mano y verificado por src/app/sitemap.test.ts, que lo compara
+     con las rutas que la aplicacion sabe servir. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://dcerdan.es/es</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dcerdan.es/es"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dcerdan.es/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dcerdan.es/es"/>
+  </url>
+  <url>
+    <loc>https://dcerdan.es/en</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dcerdan.es/es"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dcerdan.es/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dcerdan.es/es"/>
+  </url>
+  <url>
+    <loc>https://dcerdan.es/es/proyectos</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dcerdan.es/es/proyectos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dcerdan.es/en/projects"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dcerdan.es/es"/>
+  </url>
+  <url>
+    <loc>https://dcerdan.es/en/projects</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dcerdan.es/es/proyectos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dcerdan.es/en/projects"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dcerdan.es/es"/>
+  </url>
+  <url>
+    <loc>https://dcerdan.es/es/proyectos/kudos</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dcerdan.es/es/proyectos/kudos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dcerdan.es/en/projects/kudos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dcerdan.es/es"/>
+  </url>
+  <url>
+    <loc>https://dcerdan.es/en/projects/kudos</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dcerdan.es/es/proyectos/kudos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dcerdan.es/en/projects/kudos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dcerdan.es/es"/>
+  </url>
+  <url>
+    <loc>https://dcerdan.es/es/sobre-mi</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dcerdan.es/es/sobre-mi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dcerdan.es/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dcerdan.es/es"/>
+  </url>
+  <url>
+    <loc>https://dcerdan.es/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dcerdan.es/es/sobre-mi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dcerdan.es/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dcerdan.es/es"/>
+  </url>
+  <url>
+    <loc>https://dcerdan.es/es/stack</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dcerdan.es/es/stack"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dcerdan.es/en/stack"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dcerdan.es/es"/>
+  </url>
+  <url>
+    <loc>https://dcerdan.es/en/stack</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dcerdan.es/es/stack"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dcerdan.es/en/stack"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dcerdan.es/es"/>
+  </url>
+  <url>
+    <loc>https://dcerdan.es/es/contacto</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dcerdan.es/es/contacto"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dcerdan.es/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dcerdan.es/es"/>
+  </url>
+  <url>
+    <loc>https://dcerdan.es/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dcerdan.es/es/contacto"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dcerdan.es/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dcerdan.es/es"/>
+  </url>
+</urlset>

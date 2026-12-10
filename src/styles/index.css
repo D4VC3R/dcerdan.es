@@ -1,0 +1,9 @@
+/* Tailwind 4 se configura desde CSS. Los @import tienen que ir al principio. */
+@import 'tailwindcss';
+@import './theme.css';
+@import './fonts.css';
+@import './base.css';
+@import './pixel.css';
+@import './surfaces.css';
+@import './effects.css';
+@import './avatar.css';

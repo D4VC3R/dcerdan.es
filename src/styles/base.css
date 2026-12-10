@@ -1,0 +1,60 @@
+@layer base {
+  html {
+    /* data-theme lo fija el script de index.html antes de pintar. */
+    color-scheme: dark;
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  /* Alto de la cabecera fija con su borde: lo que se pega debajo de ella lo usa como tope. */
+  :root {
+    --header-height: 4.25rem;
+  }
+
+  @media (width >= 64rem) {
+    :root {
+      --header-height: 4.75rem;
+    }
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Preflight no quita el redondeo que el navegador pone a los controles. */
+  button,
+  input,
+  select,
+  textarea {
+    border-radius: 0;
+  }
+
+  /* El arte generado se escala sin suavizar. */
+  [data-pixel-art] {
+    image-rendering: pixelated;
+  }
+
+  /* Foco visible en todo, con el grosor de la rejilla. Nunca outline: none. */
+  :focus-visible {
+    outline: 4px solid var(--color-accent);
+    outline-offset: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

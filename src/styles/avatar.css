@@ -1,0 +1,37 @@
+/* Animaciones del avatar, siempre por pasos (steps) para no perder el aspecto pixel. */
+
+@keyframes avatar-talk {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* La boca aparece y desaparece mientras se escribe el texto. */
+.avatar-mouth-talking {
+  animation: avatar-talk 300ms steps(1, end) infinite;
+}
+
+@keyframes avatar-float {
+  0% {
+    transform: translateY(2px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+}
+
+/* La Z de dormido sube y se desvanece, en seis saltos. */
+.avatar-z {
+  animation: avatar-float 2600ms steps(6, end) infinite;
+}

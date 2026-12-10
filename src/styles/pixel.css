@@ -1,0 +1,141 @@
+/* El volumen pixel son tres grupos de sombras planas: bisel, bordes y caída.
+ * Cada utilidad escribe su variable y todas recomponen el mismo box-shadow. */
+
+@property --pixel-bevel {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --pixel-edges {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --pixel-drop {
+  syntax: '*';
+  inherits: false;
+}
+
+/* Los colores no se heredan: una tarjeta que se ilumina no ilumina los botones que lleva dentro. */
+@property --pixel-edge-color {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --pixel-drop-color {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --bevel-light {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --bevel-dark {
+  syntax: '*';
+  inherits: false;
+}
+
+/* Cuatro sombras, una por lado, que dejan las esquinas recortadas. */
+@utility pixel-border {
+  --pixel-edges:
+    0 -4px 0 0 var(--pixel-edge-color, var(--color-border)),
+    0 4px 0 0 var(--pixel-edge-color, var(--color-border)),
+    -4px 0 0 0 var(--pixel-edge-color, var(--color-border)),
+    4px 0 0 0 var(--pixel-edge-color, var(--color-border));
+  box-shadow:
+    var(--pixel-bevel, 0 0 #0000), var(--pixel-edges, 0 0 #0000), var(--pixel-drop, 0 0 #0000);
+}
+
+@utility pixel-bevel {
+  --pixel-bevel:
+    inset 4px 4px 0 0 var(--bevel-light, var(--color-bevel-light)),
+    inset -4px -4px 0 0 var(--bevel-dark, var(--color-bevel-dark));
+  box-shadow:
+    var(--pixel-bevel, 0 0 #0000), var(--pixel-edges, 0 0 #0000), var(--pixel-drop, 0 0 #0000);
+}
+
+/* Hundido: el bisel al revés. */
+@utility pixel-sunken {
+  --pixel-bevel:
+    inset 4px 4px 0 0 var(--bevel-dark, var(--color-bevel-dark)),
+    inset -4px -4px 0 0 var(--bevel-light, var(--color-bevel-light));
+  box-shadow:
+    var(--pixel-bevel, 0 0 #0000), var(--pixel-edges, 0 0 #0000), var(--pixel-drop, 0 0 #0000);
+}
+
+/* 8px para que la caída despegue del borde de 4px. Sin desenfoque. */
+@utility pixel-shadow {
+  --pixel-drop: 8px 8px 0 0 var(--pixel-drop-color, var(--color-border-muted));
+  box-shadow:
+    var(--pixel-bevel, 0 0 #0000), var(--pixel-edges, 0 0 #0000), var(--pixel-drop, 0 0 #0000);
+}
+
+@utility pixel-shadow-lg {
+  --pixel-drop: 12px 12px 0 0 var(--pixel-drop-color, var(--color-border-muted));
+  box-shadow:
+    var(--pixel-bevel, 0 0 #0000), var(--pixel-edges, 0 0 #0000), var(--pixel-drop, 0 0 #0000);
+}
+
+@utility pixel-edge-* {
+  --pixel-edge-color: --value(--color-*);
+}
+
+@utility pixel-drop-* {
+  --pixel-drop-color: --value(--color-*);
+}
+
+@utility bevel-accent {
+  --bevel-light: var(--color-accent-bevel-light);
+  --bevel-dark: var(--color-accent-bevel-dark);
+}
+
+@utility bevel-warning {
+  --bevel-light: var(--color-warning-bevel-light);
+  --bevel-dark: var(--color-warning-bevel-dark);
+}
+
+@utility bevel-ink {
+  --bevel-light: var(--color-ink-bevel-light);
+  --bevel-dark: var(--color-ink);
+}
+
+@utility bevel-casing {
+  --bevel-light: var(--color-casing-light);
+  --bevel-dark: var(--color-casing-dark);
+}
+
+/* Al pulsar se hunde 4px de un salto: pierde la caída y el bisel se invierte. */
+@utility pixel-press {
+  transition: translate 80ms steps(1, end);
+
+  &:active {
+    translate: 4px 4px;
+    --pixel-drop: 0 0 #0000;
+    --pixel-bevel:
+      inset 4px 4px 0 0 var(--bevel-dark, var(--color-bevel-dark)),
+      inset -4px -4px 0 0 var(--bevel-light, var(--color-bevel-light));
+  }
+}
+
+/* Al pasar o con foco dentro sube 4px, y la caída crece para que parezca que se despega. */
+@utility pixel-lift {
+  transition: translate 80ms steps(1, end);
+
+  &:hover,
+  &:focus-within {
+    translate: -4px -4px;
+    --pixel-drop: 12px 12px 0 0 var(--pixel-drop-color, var(--color-border-muted));
+    --pixel-edge-color: var(--color-accent);
+  }
+}
+
+/* Un píxel del glifo de Press Start 2P es 1/8 del tamaño de letra. */
+@utility pixel-text-shadow {
+  text-shadow: 0.125em 0.125em 0 var(--pixel-text-shadow-color, var(--color-accent));
+}
+
+@utility pixel-text-shadow-* {
+  --pixel-text-shadow-color: --value(--color-*);
+}
