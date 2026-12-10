@@ -103,7 +103,7 @@ const es = {
   'stack.learning': 'Aprendiendo',
   'stack.tools': 'Herramientas',
 
-  'contact.intro': 'La forma más rápida de localizarme es el correo. También estoy aquí:',
+  'contact.intro': 'Escríbeme por correo o búscame en GitHub y LinkedIn.',
   'contact.write': 'Escríbeme',
   'contact.emailPending': 'Pendiente de añadir la dirección del dominio.',
 

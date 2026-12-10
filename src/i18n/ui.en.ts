@@ -104,7 +104,7 @@ const en: Record<UiKey, string> = {
   'stack.learning': 'Learning',
   'stack.tools': 'Tools',
 
-  'contact.intro': 'Email is the fastest way to reach me. I am also here:',
+  'contact.intro': 'Email me or find me on GitHub and LinkedIn.',
   'contact.write': 'Email me',
   'contact.emailPending': 'The address on my own domain is still to be added.',
 
