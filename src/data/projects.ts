@@ -6,8 +6,8 @@ export const projects: readonly Project[] = [
     name: 'Kudos',
     year: 2026,
     kind: {
-      es: 'Proyecto final de FP, ampliado hasta producción',
-      en: 'Final vocational-training project, taken to production',
+      es: 'Proyecto final de FP',
+      en: 'Final vocational-training project',
     },
     grade: 8,
     featured: true,
