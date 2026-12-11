@@ -2,7 +2,7 @@ import { useId, type ReactNode } from 'react'
 import SectionHeading from '@/components/ui/SectionHeading'
 
 type Tone = 'bg' | 'surface' | 'warning' | 'night'
-type Spacing = 'default' | 'compact' | 'none'
+type Spacing = 'default' | 'intro' | 'compact' | 'none'
 
 interface BandProps {
   readonly tone: Tone
@@ -32,8 +32,12 @@ const TONES: Record<Tone, string> = {
   night: 'band-night',
 }
 
+// Algo más de aire abajo que arriba, porque el borde tramado de la franja siguiente se come parte.
+// intro es la cabecera de una página: abajo lleva menos, porque la franja de debajo ya pone el suyo
+// y la suma de los dos dejaba demasiado hueco hasta el contenido.
 const SPACINGS: Record<Spacing, string> = {
-  default: 'pt-14 pb-16 lg:pt-18 lg:pb-20',
+  default: 'pt-12 pb-14 lg:pt-16 lg:pb-18',
+  intro: 'pt-12 pb-10 lg:pt-16 lg:pb-12',
   compact: 'py-8',
   none: '',
 }

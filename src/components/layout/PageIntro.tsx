@@ -17,7 +17,7 @@ interface PageIntroProps {
  */
 const PageIntro = ({ title, intro, sprite }: PageIntroProps) => {
   return (
-    <Band tone="bg" dots edge={false}>
+    <Band tone="bg" dots edge={false} spacing="intro">
       {/* El texto va arriba para que el título empiece a la misma altura en todas las páginas, sea
           cual sea el largo de la intro; la ilustración se centra en el alto que quede. */}
       <div className="grid items-start gap-10 sm:grid-cols-[minmax(0,1fr)_auto]">
