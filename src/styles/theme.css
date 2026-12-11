@@ -66,18 +66,28 @@
   --color-art-red: #d8504a;
   --color-art-green: #57b85a;
 
-  /* Avatar. El pelo no es #000 para que no se confunda con el fondo oscuro. */
-  --color-avatar-hair: #34343f;
+  /* Avatar. Pelo, barba y camisa no son #000 para que no se confundan con el fondo oscuro. */
+  --color-avatar-hair: #3a2a22;
+  --color-avatar-hair-light: #56402f;
+  --color-avatar-hair-fade: #6e5a4e;
   --color-avatar-skin: #f0c9a8;
   --color-avatar-skin-shadow: #d9a884;
-  --color-avatar-stubble: #a98d78;
-  --color-avatar-glasses: #1e1a18;
-  --color-avatar-glasses-rim: #b8a068;
-  --color-avatar-eye: #f8f8f8;
-  --color-avatar-pupil: #1e1812;
-  --color-avatar-mouth: #8a4a44;
-  --color-avatar-shirt: #2f6fbf;
-  --color-avatar-shirt-shadow: #235490;
+  --color-avatar-beard: #4d372a;
+  --color-avatar-beard-edge: #9c7a62;
+  /* Gafas: pasta de carey arriba, metal dorado abajo y un cristal algo más frío que la piel. */
+  --color-avatar-frame: #5c3320;
+  --color-avatar-frame-light: #8a5432;
+  --color-avatar-glasses-rim: #d0ae78;
+  --color-avatar-lens: #e9d6cb;
+  --color-avatar-lens-glare: #ffffff;
+  --color-avatar-pupil: #2b1b12;
+  --color-avatar-lips: #c98479;
+  --color-avatar-mouth: #5e2626;
+  --color-avatar-earring: #101014;
+  --color-avatar-shirt: #30333d;
+  --color-avatar-shirt-shadow: #22242b;
+  --color-avatar-collar: #454957;
+  --color-avatar-button: #7a7f8c;
 
   /* Tipografía. La pixel solo para títulos y etiquetas cortas. */
   --font-pixel: 'Press Start 2P', ui-monospace, monospace;

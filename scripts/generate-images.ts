@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { AVATAR_MAP, AVATAR_PALETTE, AVATAR_SIZE } from '../src/features/avatar/pixelMap.ts'
+import { AVATAR_PALETTE, AVATAR_SIZE, AVATAR_STILL_MAP } from '../src/features/avatar/pixelMap.ts'
 import { pixelsToPaths, type PixelMap, type PixelPalette } from '../src/lib/pixels.ts'
 import { DARK_BLOCK, readColorTokens } from '../src/styles/tokens.ts'
 import { GLYPH_HEIGHT, GLYPH_WIDTH, GLYPHS } from './lib/pixel-font.ts'
@@ -50,7 +50,6 @@ const TEXT = colorOf('--color-text')
 const ACCENT = colorOf('--color-accent')
 const DOT = colorOf('--color-dot')
 const NIGHT = colorOf('--color-night')
-const PHOSPHOR = colorOf('--color-phosphor')
 
 const drawText = (
   canvas: Canvas,
@@ -97,19 +96,22 @@ og.drawMap(
   SKYLINE_SCALE,
 )
 
-// El avatar, centrado en alto en el hueco que queda sobre el horizonte.
+// El avatar, centrado en alto en el hueco que queda sobre el horizonte. Es el
+// mapa quieto: el normal deja los ojos vacíos porque las pupilas se pintan aparte.
 const AVATAR_SCALE = 9
 const avatarSize = AVATAR_SIZE * AVATAR_SCALE
-og.drawMap(
-  AVATAR_MAP,
-  avatarPalette,
-  88,
-  FRAME + (skylineTop - FRAME - avatarSize) / 2,
-  AVATAR_SCALE,
-)
+const avatarTop = FRAME + (skylineTop - FRAME - avatarSize) / 2
+og.drawMap(AVATAR_STILL_MAP, avatarPalette, 88, avatarTop, AVATAR_SCALE)
 
 const TEXT_X = 456
 const NAME_SCALE = 8
+const ROLE_SCALE = 4
+const NAME_LINE = GLYPH_HEIGHT * NAME_SCALE + 12
+const ROLE_GAP = 36
+
+// El bloque de texto (nombre en dos líneas y profesión) va centrado en alto con el avatar.
+const textHeight = NAME_LINE * 2 + ROLE_GAP + GLYPH_HEIGHT * ROLE_SCALE
+const textTop = Math.round(avatarTop + (avatarSize - textHeight) / 2)
 
 // El nombre lleva la sombra de un píxel de glifo, como los títulos de la web.
 const drawShadowedText = (text: string, y: number): void => {
@@ -117,27 +119,27 @@ const drawShadowedText = (text: string, y: number): void => {
   drawText(og, text, TEXT_X, y, NAME_SCALE, TEXT)
 }
 
-drawShadowedText('DAVID', 96)
-drawShadowedText('CERDÁN', 96 + GLYPH_HEIGHT * NAME_SCALE + 12)
-drawText(og, 'DESARROLLADOR WEB', TEXT_X, 288, 4, ACCENT)
-drawText(og, '> BUSCO EMPLEO EN ALICANTE', TEXT_X, 352, 3, PHOSPHOR)
+drawShadowedText('DAVID', textTop)
+drawShadowedText('CERDÁN', textTop + NAME_LINE)
+drawText(og, 'DESARROLLADOR WEB', TEXT_X, textTop + NAME_LINE * 2 + ROLE_GAP, ROLE_SCALE, ACCENT)
 
 writeFileSync(output('og.png'), og.toPng())
 
-// Iconos: solo la cabeza, del pelo a la barba, con una columna de aire a cada lado.
+// Iconos: solo la cabeza, del pelo a la barba y de oreja a oreja, con las pupilas puestas.
 
-const CROP = { x: 3, y: 2, size: 26 }
-const head: PixelMap = AVATAR_MAP.slice(CROP.y, CROP.y + CROP.size).map((row) =>
+// Una columna vacía a la izquierda compensa el pendiente de la derecha.
+const CROP = { x: 2, y: 0, size: 27 }
+const head: PixelMap = AVATAR_STILL_MAP.slice(CROP.y, CROP.y + CROP.size).map((row) =>
   row.slice(CROP.x, CROP.x + CROP.size),
 )
 
 const favicon = createCanvas(32, 32)
-favicon.drawMap(head, avatarPalette, 3, 3, 1)
+favicon.drawMap(head, avatarPalette, 2, 2, 1)
 writeFileSync(output('favicon.png'), favicon.toPng())
 
 const touch = createCanvas(180, 180)
 touch.fillRect(0, 0, 180, 180, BG)
-touch.drawMap(head, avatarPalette, 12, 12, 6)
+touch.drawMap(head, avatarPalette, 9, 9, 6)
 writeFileSync(output('apple-touch-icon.png'), touch.toPng())
 
 // El SVG se ve nítido a cualquier tamaño; el PNG queda de respaldo.

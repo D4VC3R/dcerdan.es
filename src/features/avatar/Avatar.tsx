@@ -5,7 +5,7 @@ import AvatarFace from '@/features/avatar/AvatarFace'
 import SpeechBubble from '@/features/avatar/SpeechBubble'
 import { useAvatar } from '@/features/avatar/context'
 import { CENTERED } from '@/features/avatar/gaze'
-import { GAZE_LIMITS } from '@/features/avatar/pixelMap'
+import { GAZE } from '@/features/avatar/pixelMap'
 import { EGG_CLICKS, EGG_WINDOW_MS } from '@/features/avatar/triggers'
 import { useAvatarState } from '@/features/avatar/useAvatarState'
 import { useGaze } from '@/features/avatar/useGaze'
@@ -31,7 +31,7 @@ const Avatar = () => {
   const { state, surprise } = useAvatarState({ isTalking: active !== null, animated })
 
   // En móvil el avatar se queda quieto: no hay puntero al que seguir.
-  const gaze = useGaze(faceRef, GAZE_LIMITS, animated && hasFinePointer && !isCollapsed)
+  const gaze = useGaze(faceRef, GAZE, animated && hasFinePointer && !isCollapsed)
 
   // La primera racha entrega el logro; las siguientes tienen su propia respuesta.
   const countClick = useClickStreak(EGG_CLICKS, EGG_WINDOW_MS, () => {

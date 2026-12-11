@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { computeGaze } from '@/features/avatar/gaze'
+import { computeGaze, gazeFromBox } from '@/features/avatar/gaze'
+import { AVATAR_SIZE, GAZE, MOUTH_CLOSED } from '@/features/avatar/pixelMap'
 
 const CENTER = { x: 500, y: 400 }
 const LIMITS = { maxX: 2, maxY: 1 }
@@ -55,5 +56,33 @@ describe('computeGaze', () => {
       expect(Number.isInteger(gaze.x)).toBe(true)
       expect(Number.isInteger(gaze.y)).toBe(true)
     }
+  })
+})
+
+describe('gazeFromBox', () => {
+  // El avatar a 128px en la esquina de abajo a la derecha de una pantalla de 1280x800.
+  const BOX = { left: 1136, top: 656, width: 128 }
+  const scale = BOX.width / AVATAR_SIZE
+  const toScreen = (x: number, y: number) => ({ x: BOX.left + x * scale, y: BOX.top + y * scale })
+
+  it('mira hacia abajo con el puntero sobre la boca', () => {
+    const mouth = toScreen(MOUTH_CLOSED.x + MOUTH_CLOSED.width / 2, MOUTH_CLOSED.y + 0.5)
+
+    expect(gazeFromBox(BOX, mouth, GAZE)).toEqual({ x: 0, y: 1 })
+  })
+
+  it('mira hacia arriba con el puntero sobre el pelo', () => {
+    expect(gazeFromBox(BOX, toScreen(GAZE.anchor.x, 2), GAZE)).toEqual({ x: 0, y: -1 })
+  })
+
+  it('mira al frente con el puntero entre los ojos', () => {
+    expect(gazeFromBox(BOX, toScreen(GAZE.anchor.x, GAZE.anchor.y), GAZE)).toEqual({ x: 0, y: 0 })
+  })
+
+  it('escala con el tamaño del dibujo', () => {
+    const small = { left: 0, top: 0, width: 64 }
+    const belowChin = { x: (GAZE.anchor.x * 64) / AVATAR_SIZE, y: (GAZE.anchor.y + 8) * 2 }
+
+    expect(gazeFromBox(small, belowChin, GAZE)).toEqual({ x: 0, y: 1 })
   })
 })
