@@ -3,9 +3,25 @@ import PixelPanel from '@/components/ui/PixelPanel'
 import type { StackItem } from '@/data/types'
 import { useAvatar } from '@/features/avatar/context'
 import { useLocale } from '@/i18n/context'
+import type { Locale } from '@/i18n/locales'
 
 interface StackInventoryProps {
   readonly items: readonly StackItem[]
+}
+
+interface StackNoteProps {
+  readonly item: StackItem
+  readonly locale: Locale
+}
+
+/** El nombre y la nota de una tecnología, a todo el ancho de la ventana. */
+const StackNote = ({ item, locale }: StackNoteProps) => {
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="font-pixel text-xs leading-relaxed text-accent-text uppercase">{item.name}</p>
+      <p className="text-text">{item.note[locale]}</p>
+    </div>
+  )
 }
 
 /** Casillas de inventario, una por tecnología, y debajo la ventana con la nota de la seleccionada. */
@@ -64,14 +80,19 @@ const StackInventory = ({ items }: StackInventoryProps) => {
         })}
       </ul>
 
-      <div id={windowId} aria-live="polite">
-        <PixelPanel tone="raised" className="flex flex-col gap-3">
-          <p className="font-pixel text-xs leading-relaxed text-accent-text uppercase">
-            {selected.name}
-          </p>
-          <p className="max-w-prose text-text">{selected.note[locale]}</p>
-        </PixelPanel>
-      </div>
+      {/* Todas las notas se apilan en la misma celda, invisibles salvo la elegida: la ventana mide
+          lo que la más larga del grupo y no cambia de alto al pasar de una casilla a otra. Las
+          invisibles no cuentan para el lector de pantalla, que solo lee la región viva. */}
+      <PixelPanel tone="raised" className="grid">
+        {items.map((item) => (
+          <div key={item.id} aria-hidden="true" className="invisible col-start-1 row-start-1">
+            <StackNote item={item} locale={locale} />
+          </div>
+        ))}
+        <div id={windowId} aria-live="polite" className="col-start-1 row-start-1">
+          <StackNote item={selected} locale={locale} />
+        </div>
+      </PixelPanel>
     </div>
   )
 }
