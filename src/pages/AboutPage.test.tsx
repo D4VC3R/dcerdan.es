@@ -21,7 +21,9 @@ describe('AboutPage', () => {
     for (const paragraph of profile.intro.es) {
       expect(within(band).getByText(paragraph)).toBeInTheDocument()
     }
-    expect(within(band).getByText(profile.availability.es)).toBeInTheDocument()
-    expect(within(band).getByRole('link', { name: /CV/ })).toBeInTheDocument()
+    // La disponibilidad y el CV van juntos en el panel lateral.
+    const aside = within(band).getByRole('complementary', { name: 'Disponibilidad' })
+    expect(within(aside).getByText(profile.availability.es)).toBeInTheDocument()
+    expect(within(aside).getByRole('link', { name: /CV/ })).toBeInTheDocument()
   })
 })

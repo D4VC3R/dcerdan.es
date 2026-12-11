@@ -1,5 +1,5 @@
+import AvailabilityCard from '@/components/content/AvailabilityCard'
 import CareerMap from '@/components/content/CareerMap'
-import CvLink from '@/components/content/CvLink'
 import EducationList from '@/components/content/EducationList'
 import ExperienceList from '@/components/content/ExperienceList'
 import LanguageList from '@/components/content/LanguageList'
@@ -22,9 +22,12 @@ const AboutPage = () => {
       <PageIntro title={t('page.about.title')} intro={t('about.intro')} sprite="laptop" />
 
       <Band tone="surface" title={t('about.profile')}>
-        <div className="flex flex-col gap-6">
-          <ProfileIntro profile={profile} />
-          <CvLink cv={profile.cv} />
+        {/* La disponibilidad y el CV, a la derecha del texto desde 1024px; en el móvil, debajo. */}
+        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
+          <div className="flex flex-col gap-6">
+            <ProfileIntro profile={profile} />
+          </div>
+          <AvailabilityCard profile={profile} />
         </div>
       </Band>
 

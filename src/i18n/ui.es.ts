@@ -93,6 +93,7 @@ const es = {
   'about.experience': 'Experiencia',
   'about.education': 'Formación',
   'about.languages': 'Idiomas',
+  'about.availability': 'Disponibilidad',
   'about.cv': 'Descargar el CV en PDF',
   'about.stackUsed': 'Stack',
   'about.journey': 'De dónde vengo',

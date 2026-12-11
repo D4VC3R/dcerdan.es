@@ -15,8 +15,6 @@ const ProfileIntro = ({ profile }: ProfileIntroProps) => {
           {paragraph}
         </p>
       ))}
-
-      <p className="max-w-prose text-text-muted">{profile.availability[locale]}</p>
     </>
   )
 }
