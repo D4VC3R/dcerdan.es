@@ -69,7 +69,8 @@ const es = {
 
   'projects.intro':
     'Cada proyecto tiene su caso de estudio: qué resuelve, cómo está hecho y qué aprendí.',
-  'project.read': 'Leer el caso de estudio',
+  'project.readMore': 'Leer más',
+  'project.readMoreAbout': 'Leer más sobre {name}',
   'project.demo': 'Abrir la demo',
   'project.code': 'Ver el código',
   'project.back': 'Volver a proyectos',
