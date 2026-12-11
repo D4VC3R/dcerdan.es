@@ -74,9 +74,17 @@ git fetch --prune
   Si hubiera commits locales que no están en GitHub, falla en lugar de mezclarlos
   con un merge, y así nunca se despliega algo que no ha pasado por un PR.
 - **`git branch -d`:** GitHub borra la rama remota al fusionar el PR, pero la
-  copia local de la máquina donde se creó sigue ahí. `-d` solo la borra si ya
-  está fusionada; si no lo está, avisa y no la toca. `-D` borraría sin preguntar:
-  no se usa.
+  copia local de la máquina donde se creó sigue ahí. `-d` solo la borra si git
+  ve que está fusionada; si no, avisa y no la toca.
+  - Los PR se fusionan con _squash_: `main` recibe un commit nuevo con todos los
+    cambios, no los commits de la rama. Por eso git solo reconoce la rama como
+    fusionada mientras queda la referencia `origin/<rama>`, y por eso se borra
+    antes del `fetch --prune`.
+  - Si aun así dice `not fully merged`, comprueba que el PR está fusionado con
+    `gh pr view <rama-fusionada> --json state` (tiene que decir `MERGED`) y
+    bórrala con `git branch -D <rama-fusionada>`. Sin esa comprobación, `-D` no
+    se usa: borra sin preguntar y se perderían los commits que no hayan llegado
+    a GitHub.
 - **`git fetch --prune`:** quita las referencias `origin/<rama>` de ramas que ya
   no existen en GitHub, para que `git branch -a` muestre solo lo que hay.
 
