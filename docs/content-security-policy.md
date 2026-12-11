@@ -1,8 +1,8 @@
 # Content-Security-Policy
 
-Esta política se define ahora que el código está estable y se sabe exactamente
-qué carga la web. Todavía **no está aplicada**: se añadirá al bloque de Nginx
-cuando se haga el despliegue.
+Esta política está aplicada en el bloque de Nginx del servidor desde la primera
+versión publicada (v1.0.0). Se definió cuando el código ya estaba estable y se
+sabía exactamente qué carga la web.
 
 ## Qué carga la web
 
@@ -62,10 +62,10 @@ script-src ... https://analytics.dcerdan.es;
 connect-src 'self' https://analytics.dcerdan.es;
 ```
 
-## Cómo comprobar que no rompe nada
+## Cómo comprobar que un cambio no rompe nada
 
-Antes de dejarla fija conviene publicarla en modo aviso, que informa de lo que
-habría bloqueado sin llegar a bloquearlo:
+Antes de ampliar o endurecer la política conviene publicar la versión nueva en
+modo aviso, que informa de lo que habría bloqueado sin llegar a bloquearlo:
 
 ```nginx
 add_header Content-Security-Policy-Report-Only "..." always;
