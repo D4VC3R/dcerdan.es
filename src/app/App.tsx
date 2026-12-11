@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import LocaleLayout from '@/app/LocaleLayout'
 import { buildPath, ROUTE_SLUGS } from '@/app/routes'
+import ScrollToTop from '@/app/ScrollToTop'
 import AchievementsProvider from '@/features/achievements/AchievementsProvider'
 import { DEFAULT_LOCALE, LOCALES, preferredLocale } from '@/i18n/locales'
 import AboutPage from '@/pages/AboutPage'
@@ -14,6 +15,7 @@ import StackPage from '@/pages/StackPage'
 const App = () => {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       {/* Por encima de los idiomas: cambiar de idioma monta otro LocaleLayout y los logros siguen. */}
       <AchievementsProvider>
         <Routes>
