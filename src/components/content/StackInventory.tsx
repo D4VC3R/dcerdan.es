@@ -87,7 +87,11 @@ const StackInventory = ({ items }: StackInventoryProps) => {
           lector de pantalla, que solo lee la región viva. */}
       <PixelPanel tone="raised" className="grid">
         {items.map((item) => (
-          <div key={item.id} aria-hidden="true" className="invisible col-start-1 row-start-1 hidden [@media(hover:hover)]:block">
+          <div
+            key={item.id}
+            aria-hidden="true"
+            className="invisible col-start-1 row-start-1 hidden [@media(hover:hover)]:block"
+          >
             <StackNote item={item} locale={locale} />
           </div>
         ))}
