@@ -31,13 +31,21 @@ const ScreenshotGallery = ({ name, label, screenshots }: ScreenshotGalleryProps)
   const current = screenshots[index]
 
   return (
-    <div className="flex flex-col gap-4">
+    // Desde lg ocupa el alto de la columna de al lado: las miniaturas bajan hasta el final y el
+    // separador se centra en el hueco que queda entre ellas y la captura grande.
+    <div className="flex flex-col gap-4 lg:h-full lg:gap-0">
       <BrowserFrame
         id={frameId}
         label={label}
         image={current ? { src: current.src, alt: current.alt[locale] } : undefined}
         pendingText={t('project.shotPending')}
       />
+
+      {screenshots.length > 1 ? (
+        <div aria-hidden="true" className="hidden grow items-center py-3 lg:flex">
+          <div className="h-5 w-full cartridge-stripes" />
+        </div>
+      ) : null}
 
       {screenshots.length > 1 ? (
         <ul aria-label={t('project.gallery', { name })} className="grid grid-cols-4 gap-3">

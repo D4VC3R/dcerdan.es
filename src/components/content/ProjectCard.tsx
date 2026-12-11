@@ -41,7 +41,7 @@ const ProjectCard = ({ project, headingLevel = 2 }: ProjectCardProps) => {
       labelledBy={headingId}
       onMouseEnter={mention}
       onFocus={mention}
-      className="grid items-start gap-8 lg:grid-cols-[27rem_minmax(0,1fr)]"
+      className="grid items-start gap-8 lg:grid-cols-[27rem_minmax(0,1fr)] lg:items-stretch"
     >
       <ScreenshotGallery
         name={project.name}
@@ -70,10 +70,13 @@ const ProjectCard = ({ project, headingLevel = 2 }: ProjectCardProps) => {
         </div>
         <p className="max-w-prose text-text">{project.summary[locale]}</p>
         <TagList items={project.tags} highlights={grade} />
+        {/* Abajo del todo, a la altura de las miniaturas de la galería. */}
         {project.demoUrl || project.codeUrl ? (
-          <ButtonRow>
-            <ProjectLinks project={project} />
-          </ButtonRow>
+          <div className="lg:mt-auto">
+            <ButtonRow>
+              <ProjectLinks project={project} />
+            </ButtonRow>
+          </div>
         ) : null}
       </div>
 
