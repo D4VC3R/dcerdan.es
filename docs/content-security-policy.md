@@ -1,7 +1,8 @@
 # Content-Security-Policy
 
 Esta política está aplicada en el bloque de Nginx del servidor desde la primera
-versión publicada (v1.0.0). Se definió cuando el código ya estaba estable y se
+versión publicada (v1.0.0). La configuración completa está copiada en
+[`deploy/nginx/`](../deploy/nginx/README.md). Se definió cuando el código ya estaba estable y se
 sabía exactamente qué carga la web.
 
 ## Qué carga la web

@@ -58,7 +58,7 @@ Each feature keeps its logic in a pure `.ts` module that is tested on its own, a
 
 ## Deployment
 
-`pnpm build` produces a static site. It is served by Nginx with a fallback to `index.html` for client-side routes, long-lived caching for hashed assets and the Content-Security-Policy described in [`docs/content-security-policy.md`](docs/content-security-policy.md).
+`pnpm build` produces a static site. It is served by Nginx over HTTP/2 with a fallback to `index.html` for client-side routes, real 404s for missing files, gzip, long-lived caching for hashed assets and the Content-Security-Policy described in [`docs/content-security-policy.md`](docs/content-security-policy.md). The server config is versioned in [`deploy/nginx/`](deploy/nginx/README.md).
 
 Releases follow Semantic Versioning. The step-by-step procedure for publishing one, from the build to checking production, with the reason for each command, is in [`docs/despliegue.md`](docs/despliegue.md) (in Spanish).
 
