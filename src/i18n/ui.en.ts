@@ -70,7 +70,8 @@ const en: Record<UiKey, string> = {
 
   'projects.intro':
     'Each project has its own case study: what it does, how it is built and what I learned.',
-  'project.read': 'Read the case study',
+  'project.readMore': 'Read more',
+  'project.readMoreAbout': 'Read more about {name}',
   'project.demo': 'Open the demo',
   'project.code': 'See the code',
   'project.back': 'Back to projects',

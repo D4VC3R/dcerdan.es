@@ -20,9 +20,13 @@ const TextLink = ({ to, children, direction = 'forward', external = false }: Tex
       external={external}
       className="inline-flex items-center gap-3 self-start font-semibold text-accent-text hover:text-text"
     >
-      {direction === 'back' ? <Icon name="arrow-left" className="shrink-0" /> : null}
+      {direction === 'back' ? (
+        <Icon name="arrow-left" className="shrink-0 -translate-y-px" />
+      ) : null}
       <span>{children}</span>
-      {direction === 'forward' ? <Icon name={trailingIcon} className="shrink-0" /> : null}
+      {direction === 'forward' ? (
+        <Icon name={trailingIcon} className="shrink-0 -translate-y-px" />
+      ) : null}
     </BaseLink>
   )
 }

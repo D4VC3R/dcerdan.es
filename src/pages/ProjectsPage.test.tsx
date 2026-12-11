@@ -29,10 +29,9 @@ describe('ProjectsPage', () => {
 
     for (const project of projects) {
       const card = screen.getByRole('article', { name: project.name })
-      expect(within(card).getByRole('link', { name: /case study/i })).toHaveAttribute(
-        'href',
-        `/en/projects/${project.slug}`,
-      )
+      expect(
+        within(card).getByRole('link', { name: `Read more about ${project.name}` }),
+      ).toHaveAttribute('href', `/en/projects/${project.slug}`)
     }
   })
 })

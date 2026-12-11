@@ -5,6 +5,7 @@ import Icon from '@/components/ui/Icon'
 
 type Variant = 'primary' | 'secondary'
 type Tone = 'default' | 'warning'
+type Size = 'default' | 'small'
 
 interface ActionLinkProps {
   readonly to: string
@@ -13,13 +14,20 @@ interface ActionLinkProps {
   /** Fondo sobre el que va el botón: sobre la franja amarilla cambian los colores. */
   readonly tone?: Tone
   readonly icon?: IconName
+  /** small: para acompañar a un título sin quitarle protagonismo. */
+  readonly size?: Size
   readonly external?: boolean
   readonly download?: boolean
   readonly onClick?: () => void
 }
 
 const BASE =
-  'pixel-border pixel-bevel pixel-shadow pixel-press inline-flex items-center justify-center gap-3 px-5 py-3.5 font-semibold'
+  'pixel-border pixel-bevel pixel-shadow pixel-press inline-flex items-center justify-center font-semibold'
+
+const SIZES: Record<Size, string> = {
+  default: 'gap-3 px-5 py-3.5',
+  small: 'gap-2.5 px-4 py-2 text-sm',
+}
 
 const LOOKS: Record<Variant, Record<Tone, string>> = {
   primary: {
@@ -41,6 +49,7 @@ const ActionLink = ({
   variant = 'secondary',
   tone = 'default',
   icon,
+  size = 'default',
   external = false,
   download = false,
   onClick,
@@ -51,10 +60,12 @@ const ActionLink = ({
       external={external}
       download={download}
       onClick={onClick}
-      className={`${BASE} ${LOOKS[variant][tone]}`}
+      className={`${BASE} ${SIZES[size]} ${LOOKS[variant][tone]}`}
     >
       <span>{children}</span>
-      {icon ? <Icon name={icon} className="shrink-0" /> : null}
+      {/* Centrado con la caja de línea, el icono cae algo por debajo del centro de las minúsculas:
+          1 px arriba lo alinea con el texto en los dos tamaños. */}
+      {icon ? <Icon name={icon} className="shrink-0 -translate-y-px" /> : null}
     </BaseLink>
   )
 }

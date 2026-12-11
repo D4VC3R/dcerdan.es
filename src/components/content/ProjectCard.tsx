@@ -64,8 +64,12 @@ const ProjectCard = ({ project, headingLevel = 2 }: ProjectCardProps) => {
             to={buildPath('project', locale, { slug: project.slug })}
             variant="primary"
             icon="arrow-right"
+            size="small"
           >
-            {t('project.read')}
+            {/* Fuera de la tarjeta, "Leer más" no dice de qué: el lector de pantalla oye la frase entera,
+                que empieza por el texto visible, en un solo trozo para que no se pierda el espacio. */}
+            <span aria-hidden="true">{t('project.readMore')}</span>
+            <span className="sr-only">{t('project.readMoreAbout', { name: project.name })}</span>
           </ActionLink>
         </div>
         <p className="max-w-prose text-text">{project.summary[locale]}</p>
