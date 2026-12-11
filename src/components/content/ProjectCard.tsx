@@ -1,7 +1,7 @@
 import { buildPath } from '@/app/routes'
 import ProjectLinks from '@/components/content/ProjectLinks'
+import ScreenshotGallery from '@/components/content/ScreenshotGallery'
 import ActionLink from '@/components/ui/ActionLink'
-import BrowserFrame from '@/components/ui/BrowserFrame'
 import ButtonRow from '@/components/ui/ButtonRow'
 import CardHeading from '@/components/ui/CardHeading'
 import PixelPanel from '@/components/ui/PixelPanel'
@@ -20,7 +20,7 @@ interface ProjectCardProps {
 const frameLabel = (project: Project): string =>
   project.demoUrl ? new URL(project.demoUrl).host : project.name
 
-/** Tarjeta de un proyecto como un cartucho: captura a un lado y etiqueta con los datos al otro. */
+/** Tarjeta de un proyecto como un cartucho: capturas a un lado y etiqueta con los datos al otro. */
 const ProjectCard = ({ project, headingLevel = 2 }: ProjectCardProps) => {
   const locale = useLocale()
   const t = useT()
@@ -43,14 +43,10 @@ const ProjectCard = ({ project, headingLevel = 2 }: ProjectCardProps) => {
       onFocus={mention}
       className="grid items-start gap-8 lg:grid-cols-[27rem_minmax(0,1fr)]"
     >
-      <BrowserFrame
+      <ScreenshotGallery
+        name={project.name}
         label={frameLabel(project)}
-        image={
-          project.screenshot
-            ? { src: project.screenshot.src, alt: project.screenshot.alt[locale] }
-            : undefined
-        }
-        pendingText={t('project.shotPending')}
+        screenshots={project.screenshots ?? []}
       />
 
       <div className="flex flex-col gap-5">

@@ -52,6 +52,16 @@ export interface StackGroup {
   readonly items: readonly string[]
 }
 
+/** Una captura de la galería de un proyecto, a 16:10. */
+export interface Screenshot {
+  readonly src: string
+  /** Miniatura de 320x200 para el botón que la elige: así no se descargan todas las capturas. */
+  readonly thumb: string
+  /** Nombre corto para el botón, como "Portada". */
+  readonly label: LocalizedText
+  readonly alt: LocalizedText
+}
+
 export interface Project {
   readonly slug: string
   /** Nombre propio: no se traduce. */
@@ -61,11 +71,8 @@ export interface Project {
   readonly kind: LocalizedText
   /** Nota sobre 10, si el proyecto se calificó. */
   readonly grade?: number
-  /** Sin captura, la tarjeta enseña un hueco pendiente. */
-  readonly screenshot?: {
-    readonly src: string
-    readonly alt: LocalizedText
-  }
+  /** La primera es la que se ve al cargar. Sin ninguna, la tarjeta enseña un hueco pendiente. */
+  readonly screenshots?: readonly Screenshot[]
   readonly summary: LocalizedText
   readonly tags: readonly string[]
   readonly featured: boolean

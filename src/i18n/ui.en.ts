@@ -76,6 +76,8 @@ const en: Record<UiKey, string> = {
   'project.back': 'Back to projects',
   'project.demoPending': 'The demo goes up as soon as the deployment is finished.',
   'project.grade': 'Grade {grade}',
+  'project.gallery': 'Screenshots of {name}',
+  'project.shot': 'Screenshot {n} of {total}: {label}',
   'project.shotPending': 'Screenshot coming soon',
   'project.facts': 'Fact sheet',
   'project.year': 'Year',
