@@ -89,6 +89,8 @@ const en: Record<UiKey, string> = {
   'project.progress': 'Case study reading',
   'project.xp': 'XP',
 
+  'about.intro': 'Who I am, where I come from, where I have worked and what I have studied.',
+  'about.profile': 'Who I am',
   'about.experience': 'Experience',
   'about.education': 'Education',
   'about.languages': 'Languages',

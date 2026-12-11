@@ -19,25 +19,28 @@ const AboutPage = () => {
   return (
     <>
       <PageMeta title={t('page.about.title')} description={t('meta.about.description')} />
+      <PageIntro title={t('page.about.title')} intro={t('about.intro')} sprite="laptop" />
 
-      <PageIntro title={t('page.about.title')} sprite="laptop">
-        <ProfileIntro profile={profile} />
-        <CvLink cv={profile.cv} />
-      </PageIntro>
+      <Band tone="surface" title={t('about.profile')}>
+        <div className="flex flex-col gap-6">
+          <ProfileIntro profile={profile} />
+          <CvLink cv={profile.cv} />
+        </div>
+      </Band>
 
-      <Band tone="surface" title={t('about.journey')}>
+      <Band tone="bg" title={t('about.journey')}>
         <CareerMap milestones={career} />
       </Band>
 
-      <Band tone="bg" title={t('about.experience')}>
+      <Band tone="surface" title={t('about.experience')}>
         <ExperienceList items={experience} />
       </Band>
 
-      <Band tone="surface" title={t('about.education')}>
+      <Band tone="bg" title={t('about.education')}>
         <EducationList items={education} />
       </Band>
 
-      <Band tone="bg" title={t('about.languages')}>
+      <Band tone="surface" title={t('about.languages')}>
         <LanguageList items={languages} />
       </Band>
     </>

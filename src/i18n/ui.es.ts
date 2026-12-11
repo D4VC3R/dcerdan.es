@@ -88,6 +88,8 @@ const es = {
   'project.progress': 'Lectura del caso de estudio',
   'project.xp': 'XP',
 
+  'about.intro': 'Quién soy, de dónde vengo, dónde he trabajado y qué he estudiado.',
+  'about.profile': 'Quién soy',
   'about.experience': 'Experiencia',
   'about.education': 'Formación',
   'about.languages': 'Idiomas',
