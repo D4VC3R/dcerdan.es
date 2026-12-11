@@ -11,13 +11,44 @@ export const projects: readonly Project[] = [
     },
     grade: 8,
     featured: true,
-    screenshot: {
-      src: '/projects/kudos.jpg',
-      alt: {
-        es: 'Portada de Kudos: buscador, las cuatro categorías y una fila de populares con películas, series, juegos y destinos.',
-        en: 'Kudos home page: search bar, the four categories and a row of popular films, series, games and destinations.',
+    screenshots: [
+      {
+        src: '/projects/kudos/inicio.jpg',
+        thumb: '/projects/kudos/inicio-mini.jpg',
+        label: { es: 'Portada', en: 'Home page' },
+        alt: {
+          es: 'Portada de Kudos: buscador, las cuatro categorías y una fila de populares con películas, series, juegos y destinos.',
+          en: 'Kudos home page: search bar, the four categories and a row of popular films, series, games and destinations.',
+        },
       },
-    },
+      {
+        src: '/projects/kudos/categoria.jpg',
+        thumb: '/projects/kudos/categoria-mini.jpg',
+        label: { es: 'Categoría', en: 'Category' },
+        alt: {
+          es: 'Categoría Películas de Kudos: accesos para votar, proponer y explorar, y una fila de películas destacadas.',
+          en: 'Kudos Films category: shortcuts to vote, propose and explore, and a row of featured films.',
+        },
+      },
+      {
+        src: '/projects/kudos/ficha.jpg',
+        thumb: '/projects/kudos/ficha-mini.jpg',
+        label: { es: 'Ficha', en: 'Item page' },
+        alt: {
+          es: 'Ficha de Grand Theft Auto V en Kudos: portada, plataformas, estudio y la nota de la comunidad con el reparto de los votos.',
+          en: 'Grand Theft Auto V page on Kudos: cover, platforms, studio and the community score with the vote breakdown.',
+        },
+      },
+      {
+        src: '/projects/kudos/tema.jpg',
+        thumb: '/projects/kudos/tema-mini.jpg',
+        label: { es: 'Tema oscuro', en: 'Dark theme' },
+        alt: {
+          es: 'Portada de Kudos con el tema Videoclub en modo oscuro.',
+          en: 'Kudos home page with the Videoclub theme in dark mode.',
+        },
+      },
+    ],
     demoUrl: 'https://kudos.dcerdan.es',
     codeUrl: 'https://github.com/D4VC3R/Proyecto-Kudos',
     tags: ['Laravel', 'React', 'PostgreSQL', 'Redis', 'Docker'],

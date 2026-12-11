@@ -75,6 +75,8 @@ const es = {
   'project.back': 'Volver a proyectos',
   'project.demoPending': 'La demo estará disponible en cuanto termine el despliegue.',
   'project.grade': 'Nota {grade}',
+  'project.gallery': 'Capturas de {name}',
+  'project.shot': 'Captura {n} de {total}: {label}',
   'project.shotPending': 'Captura pendiente',
   'project.facts': 'Ficha técnica',
   'project.year': 'Año',
