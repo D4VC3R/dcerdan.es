@@ -21,8 +21,10 @@ const CaseStudy = ({ project, id }: CaseStudyProps) => {
   const anchors = useMemo(() => project.sections.map(anchorOf), [project])
   const activeId = useActiveSection(anchors)
 
+  // Tono claro, como la primera franja de las demás páginas: el cambio de color separa el texto de
+  // la cabecera.
   return (
-    <Band tone="bg" id={id}>
+    <Band tone="surface" id={id}>
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem]">
         {/* Primero en el DOM para que en móvil la ficha y el índice vayan antes del texto.
             Desde lg la columna ocupa todo el alto del texto y solo el índice se queda fijo. */}
