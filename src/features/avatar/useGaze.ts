@@ -1,13 +1,13 @@
 import { useEffect, useState, type RefObject } from 'react'
-import { CENTERED, computeGaze, type GazeLimits, type Point } from '@/features/avatar/gaze'
+import { CENTERED, gazeFromBox, type GazeConfig, type Point } from '@/features/avatar/gaze'
 
 /**
  * Mirada según el puntero, recalculada como mucho una vez por fotograma.
- * `limits` debe ser una constante: si cambia de referencia, el efecto se vuelve a montar.
+ * `config` debe ser una constante: si cambia de referencia, el efecto se vuelve a montar.
  */
 export const useGaze = (
   elementRef: RefObject<SVGSVGElement | null>,
-  limits: GazeLimits,
+  config: GazeConfig,
   enabled: boolean,
 ): Point => {
   const [gaze, setGaze] = useState<Point>(CENTERED)
@@ -23,9 +23,7 @@ export const useGaze = (
       const element = elementRef.current
       if (!element || !pointer) return
 
-      const box = element.getBoundingClientRect()
-      const center = { x: box.left + box.width / 2, y: box.top + box.height / 2 }
-      const next = computeGaze(center, pointer, limits)
+      const next = gazeFromBox(element.getBoundingClientRect(), pointer, config)
 
       // Solo se vuelve a renderizar si la pupila cambia de píxel.
       setGaze((current) => (current.x === next.x && current.y === next.y ? current : next))
@@ -41,7 +39,7 @@ export const useGaze = (
       window.removeEventListener('pointermove', onPointerMove)
       if (frame !== 0) cancelAnimationFrame(frame)
     }
-  }, [elementRef, limits, enabled])
+  }, [elementRef, config, enabled])
 
   return enabled ? gaze : CENTERED
 }

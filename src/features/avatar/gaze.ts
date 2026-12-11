@@ -10,15 +10,12 @@ export interface GazeLimits {
   readonly maxY: number
 }
 
-/** Distancia en píxeles de pantalla a partir de la cual la mirada está del todo desviada. */
-export const GAZE_SATURATION = 240
-
 /** Desplazamiento entero de las pupilas hacia el puntero, mayor cuanto más lejos está. */
 export const computeGaze = (
   center: Point,
   pointer: Point,
   limits: GazeLimits,
-  saturation: number = GAZE_SATURATION,
+  saturation: number,
 ): Point => {
   const dx = pointer.x - center.x
   const dy = pointer.y - center.y
@@ -32,4 +29,32 @@ export const computeGaze = (
     x: Math.round((dx / distance) * strength * limits.maxX),
     y: Math.round((dy / distance) * strength * limits.maxY),
   }
+}
+
+/** Lo que necesita la mirada de un dibujo concreto. Todo va en píxeles del mapa. */
+export interface GazeConfig {
+  readonly limits: GazeLimits
+  /** Desde dónde se mira: el punto entre los dos ojos. */
+  readonly anchor: Point
+  /** Distancia a partir de la cual la mirada está del todo desviada. */
+  readonly saturation: number
+  /** Lado del mapa. */
+  readonly size: number
+}
+
+export interface ScreenBox {
+  readonly left: number
+  readonly top: number
+  readonly width: number
+}
+
+/**
+ * Mirada hacia el puntero según dónde y a qué tamaño está pintado el dibujo. Se mide
+ * desde los ojos y a escala del dibujo: con una distancia fija en píxeles de pantalla,
+ * el puntero nunca llegaba lo bastante por debajo de un avatar pegado al borde de abajo.
+ */
+export const gazeFromBox = (box: ScreenBox, pointer: Point, config: GazeConfig): Point => {
+  const scale = box.width / config.size
+  const center = { x: box.left + config.anchor.x * scale, y: box.top + config.anchor.y * scale }
+  return computeGaze(center, pointer, config.limits, config.saturation * scale)
 }

@@ -55,7 +55,7 @@ const AvatarFace = ({ state, gaze, svgRef, className }: AvatarFaceProps) => {
                 y={eye.y}
                 width={eye.width}
                 height={eye.height}
-                fill="var(--color-avatar-skin)"
+                fill="var(--color-avatar-lens)"
               />
               <rect
                 x={eye.x}

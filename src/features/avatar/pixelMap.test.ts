@@ -3,6 +3,7 @@ import {
   AVATAR_MAP,
   AVATAR_PALETTE,
   AVATAR_SIZE,
+  AVATAR_STILL_MAP,
   EYES,
   GAZE_LIMITS,
   MOUTH_CLOSED,
@@ -47,6 +48,27 @@ describe('mapa del avatar', () => {
       expect(pupil.y - GAZE_LIMITS.maxY).toBeGreaterThanOrEqual(eye.y)
       expect(pupil.y + PUPIL_SIZE + GAZE_LIMITS.maxY).toBeLessThanOrEqual(eye.y + eye.height)
     })
+  })
+
+  it('pinta las pupilas en el avatar quieto, que es el de los iconos y Open Graph', () => {
+    const pupilCells = PUPIL_ORIGINS.flatMap((pupil) =>
+      Array.from({ length: pupil.height }, (_, dy) =>
+        Array.from({ length: pupil.width }, (_, dx) => ({ x: pupil.x + dx, y: pupil.y + dy })),
+      ).flat(),
+    )
+
+    for (const { x, y } of pupilCells) {
+      expect(AVATAR_STILL_MAP[y]?.charAt(x)).toBe('p')
+    }
+    expect(AVATAR_PALETTE.p).toBe('var(--color-avatar-pupil)')
+
+    // Fuera de las pupilas, el dibujo es el mismo.
+    const changed = AVATAR_MAP.flatMap((row, y) =>
+      Array.from({ length: row.length }, (_, x) => ({ x, y })).filter(
+        (cell) => AVATAR_STILL_MAP[y]?.charAt(cell.x) !== row.charAt(cell.x),
+      ),
+    )
+    expect(changed).toHaveLength(pupilCells.length)
   })
 
   it('coloca la boca abierta encima de la cerrada', () => {
