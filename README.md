@@ -51,7 +51,7 @@ src/
 ├── i18n/        locales and typed translation keys
 └── styles/      design tokens and theme
 scripts/         image generation and CSP tooling
-docs/            design notes, such as the Content-Security-Policy
+docs/            design notes and the deployment guide
 ```
 
 Each feature keeps its logic in a pure `.ts` module that is tested on its own, and a thin React layer (provider and hooks) on top.
@@ -59,6 +59,8 @@ Each feature keeps its logic in a pure `.ts` module that is tested on its own, a
 ## Deployment
 
 `pnpm build` produces a static site. It is served by Nginx with a fallback to `index.html` for client-side routes, long-lived caching for hashed assets and the Content-Security-Policy described in [`docs/content-security-policy.md`](docs/content-security-policy.md).
+
+Releases follow Semantic Versioning. The step-by-step procedure for publishing one, from the build to checking production, with the reason for each command, is in [`docs/despliegue.md`](docs/despliegue.md) (in Spanish).
 
 ## How this was built
 
