@@ -80,12 +80,18 @@ const StackInventory = ({ items }: StackInventoryProps) => {
         })}
       </ul>
 
-      {/* Todas las notas se apilan en la misma celda, invisibles salvo la elegida: la ventana mide
-          lo que la más larga del grupo y no cambia de alto al pasar de una casilla a otra. Las
-          invisibles no cuentan para el lector de pantalla, que solo lee la región viva. */}
+      {/* Con ratón, todas las notas se apilan en la misma celda, invisibles salvo la elegida: la
+          ventana mide lo que la más larga del grupo y no cambia de alto al pasar por las casillas.
+          En pantallas táctiles la nota solo cambia al tocar, y ese cambio no es un salto inesperado,
+          así que la ventana mide lo que su nota y no deja hueco. Las invisibles no cuentan para el
+          lector de pantalla, que solo lee la región viva. */}
       <PixelPanel tone="raised" className="grid">
         {items.map((item) => (
-          <div key={item.id} aria-hidden="true" className="invisible col-start-1 row-start-1">
+          <div
+            key={item.id}
+            aria-hidden="true"
+            className="invisible col-start-1 row-start-1 hidden [@media(hover:hover)]:block"
+          >
             <StackNote item={item} locale={locale} />
           </div>
         ))}
