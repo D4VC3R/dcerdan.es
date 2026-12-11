@@ -94,6 +94,7 @@ const en: Record<UiKey, string> = {
   'about.experience': 'Experience',
   'about.education': 'Education',
   'about.languages': 'Languages',
+  'about.availability': 'Availability',
   'about.cv': 'Download my CV as PDF',
   'about.stackUsed': 'Stack',
   'about.journey': 'Where I come from',
