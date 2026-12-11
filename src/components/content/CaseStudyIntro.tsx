@@ -19,7 +19,7 @@ const CaseStudyIntro = ({ project }: CaseStudyIntroProps) => {
   const grade = project.grade === undefined ? [] : [t('project.grade', { grade: project.grade })]
 
   return (
-    <Band tone="bg" dots edge={false}>
+    <Band tone="bg" dots edge={false} spacing="intro">
       <div className="flex flex-col gap-6">
         <TextLink to={buildPath('projects', locale)} direction="back">
           {t('project.back')}
