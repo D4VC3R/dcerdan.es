@@ -1,4 +1,5 @@
 import ActionLink from '@/components/ui/ActionLink'
+import ButtonRow from '@/components/ui/ButtonRow'
 import type { Profile } from '@/data/types'
 import { useLocale } from '@/i18n/context'
 import { useT } from '@/i18n/useT'
@@ -14,11 +15,12 @@ const CvLink = ({ cv }: CvLinkProps) => {
   if (!cv) return null
 
   return (
-    <div>
+    // En una fila de botones, para que en el móvil ocupe todo el ancho como los demás.
+    <ButtonRow>
       <ActionLink to={cv[locale]} icon="download" download>
         {t('about.cv')}
       </ActionLink>
-    </div>
+    </ButtonRow>
   )
 }
 
