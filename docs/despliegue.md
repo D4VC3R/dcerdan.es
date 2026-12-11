@@ -144,8 +144,9 @@ git diff v1.1.0..main -- index.html
 
 Cambia `v1.1.0` por la última release. Si el script ha cambiado, añade
 `&& pnpm csp-hash` al final del comando de Docker. Con el hash que imprime,
-actualiza el bloque de Nginx y `docs/content-security-policy.md` **antes** de
-desplegar: con el hash antiguo, el navegador bloquearía el script y la web se
+actualiza el bloque de Nginx (en el servidor y en
+[`deploy/nginx/dcerdan.es.conf`](../deploy/nginx/README.md)) y
+`docs/content-security-policy.md` **antes** de desplegar: con el hash antiguo, el navegador bloquearía el script y la web se
 vería con el tema equivocado.
 
 ## 4. Crear la release
