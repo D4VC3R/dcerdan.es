@@ -54,12 +54,12 @@ const ProjectCard = ({ project, headingLevel = 2 }: ProjectCardProps) => {
         <p className="font-pixel text-2xs text-text-muted uppercase">
           {project.year} · {project.kind[locale]}
         </p>
-        <CardHeading level={headingLevel} id={headingId} size="large">
-          {project.name}
-        </CardHeading>
-        <p className="max-w-prose text-text">{project.summary[locale]}</p>
-        <TagList items={project.tags} highlights={grade} />
-        <ButtonRow>
+        {/* El botón principal va en la línea del nombre: así los de la demo y el código caben en una
+            fila y la columna acaba a la altura de la galería. En el móvil baja a todo el ancho. */}
+        <div className="flex flex-col gap-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <CardHeading level={headingLevel} id={headingId} size="large">
+            {project.name}
+          </CardHeading>
           <ActionLink
             to={buildPath('project', locale, { slug: project.slug })}
             variant="primary"
@@ -67,8 +67,14 @@ const ProjectCard = ({ project, headingLevel = 2 }: ProjectCardProps) => {
           >
             {t('project.read')}
           </ActionLink>
-          <ProjectLinks project={project} />
-        </ButtonRow>
+        </div>
+        <p className="max-w-prose text-text">{project.summary[locale]}</p>
+        <TagList items={project.tags} highlights={grade} />
+        {project.demoUrl || project.codeUrl ? (
+          <ButtonRow>
+            <ProjectLinks project={project} />
+          </ButtonRow>
+        ) : null}
       </div>
 
       <div aria-hidden="true" className="h-2 grip-ridges lg:col-span-2" />
