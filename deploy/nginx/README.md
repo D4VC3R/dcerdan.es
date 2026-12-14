@@ -36,12 +36,18 @@ expresiones regulares en el orden del archivo.
 
 | Ruta                                         | Respuesta                   | Caché        |
 | -------------------------------------------- | --------------------------- | ------------ |
+| `/` (la raíz)                                | 301 a `/es`                 | —            |
 | `/assets/…` (archivos de Vite con hash)      | El archivo o 404            | 1 año        |
 | Imágenes y fuentes (`.jpg`, `.png`, `.svg`…) | El archivo o 404            | 7 días       |
 | Otros archivos (`.pdf`, `.txt`, `.xml`…)     | El archivo o 404            | 1 hora       |
 | `/index.html`                                | `index.html`                | No se cachea |
 | Cualquier otra ruta (`/en/projects`…)        | `index.html` (React Router) | No se cachea |
 
+- La raíz redirige siempre a `/es` (la versión `x-default`), con sus
+  parámetros. Antes la decidía React por el idioma del navegador: Googlebot,
+  en inglés, acababa en `/en` y Google indexaba `/` como una página duplicada.
+  Quien tenga el navegador en inglés cambia de idioma con el selector. La ruta
+  `/` de React se queda para el entorno local.
 - `^~ /assets/` evita que los assets entren en las expresiones regulares, que
   les quitarían el año de caché.
 - Las expresiones regulares devuelven 404 si el archivo no existe. Sin ellas, la
